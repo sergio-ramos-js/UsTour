@@ -8,12 +8,20 @@ use App\Http\Controllers\Admin\VehiculoController;
 use Illuminate\Support\Facades\Route;
 
 
-Route::middleware(['auth', 'verified'])->group(function () {
+Route::redirect('admin', '/admin/dashboard');
+
+Route::prefix('admin')->middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
 
     Route::resource('drivers', ChoferController::class)
         ->except(['show'])
         ->parameters(['drivers' => 'chofer']);
+
+    Route::get('drivers/{chofer}', [ChoferController::class, 'detalle'])
+        ->name('drivers.detalle');
+
+    Route::delete('drivers/{chofer}/foto', [ChoferController::class, 'destroyFoto'])
+        ->name('drivers.foto.destroy');
     Route::post('drivers/{chofer}/horarios', [HorarioController::class, 'store'])
         ->name('drivers.horarios.store');
 

@@ -13,8 +13,6 @@ void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
     layout: (name) => {
         switch (true) {
-            case name === 'welcome':
-                return null;
             case name.startsWith('auth/'):
                 return AuthLayout;
             case name.startsWith('public/'):
@@ -42,12 +40,14 @@ void createInertiaApp({
 // This will set light / dark mode on load...
 initializeTheme();
 
-marcarTituloIntraducible();
+if (typeof document !== 'undefined') {
+    marcarTituloIntraducible();
 
-new MutationObserver(marcarTituloIntraducible).observe(document.head, {
-    childList: true,
-    subtree: true,
-});
+    new MutationObserver(marcarTituloIntraducible).observe(document.head, {
+        childList: true,
+        subtree: true,
+    });
+}
 
 function marcarTituloIntraducible(): void {
     document.querySelectorAll('title').forEach((titulo) => {

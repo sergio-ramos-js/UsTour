@@ -1,5 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
-import { Car, MapPin, Users } from 'lucide-react';
+import { Car, MapPin, UserCheck, Users } from 'lucide-react';
 import { dashboard } from '@/routes';
 import { index as choferes } from '@/routes/drivers';
 import { index as lugares } from '@/routes/lugares';
@@ -7,6 +7,7 @@ import { index as vehiculos } from '@/routes/vehiculos';
 
 type Conteos = {
     choferes: number;
+    activos: number;
     lugares: number;
     vehiculos: number;
 };
@@ -19,6 +20,14 @@ const accesos = [
         icono: Users,
         uno: 'chofer',
         varios: 'choferes',
+    },
+    {
+        titulo: 'Activos',
+        clave: 'activos',
+        href: choferes(),
+        icono: UserCheck,
+        uno: 'activo',
+        varios: 'activos',
     },
     {
         titulo: 'Lugares',
@@ -47,7 +56,7 @@ export default function Dashboard({ conteos }: { conteos: Conteos }) {
                     <h1 className="text-xl font-semibold">Dashboard</h1>
                     <p className="text-muted-foreground">Lo que hay cargado en el panel.</p>
                 </div>
-                <div className="grid gap-4 md:grid-cols-3">
+                <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                     {accesos.map((acceso) => {
                         const cantidad = conteos[acceso.clave];
                         const Icono = acceso.icono;
@@ -56,14 +65,16 @@ export default function Dashboard({ conteos }: { conteos: Conteos }) {
                             <Link
                                 key={acceso.clave}
                                 href={acceso.href}
-                                className="rounded-xl border p-5 transition-colors hover:bg-muted/40"
+                                className="flex items-center justify-between gap-4 rounded-xl border p-5 transition-colors hover:bg-muted/40"
                             >
-                                <Icono className="size-5 text-muted-foreground" aria-hidden="true" />
-                                <p className="mt-4 text-3xl font-semibold">{cantidad}</p>
-                                <p className="font-medium">{acceso.titulo}</p>
-                                <p className="text-sm text-muted-foreground">
-                                    {cantidad === 1 ? acceso.uno : acceso.varios} · Ver la lista
-                                </p>
+                                <div>
+                                    <p className="text-3xl font-semibold">{cantidad}</p>
+                                    <p className="font-medium">{acceso.titulo}</p>
+                                    <p className="text-sm text-muted-foreground">
+                                        {cantidad === 1 ? acceso.uno : acceso.varios} · Ver la lista
+                                    </p>
+                                </div>
+                                <Icono className="size-12 shrink-0 text-muted-foreground" aria-hidden="true" />
                             </Link>
                         );
                     })}

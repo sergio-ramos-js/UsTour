@@ -79,6 +79,45 @@ class ChoferController extends Controller
         return redirect()->route('drivers.index');
     }
 
+    public function detalle(Chofer $chofer): Response
+    {
+        $chofer->load(['horarios', 'lugares', 'vehiculo']);
+
+        return Inertia::render('admin/drivers/detalle', [
+            'chofer' => [
+                'nombre' => $chofer->nombre,
+                'slug' => $chofer->slug,
+                'descripcion' => $chofer->descripcion,
+                'descripcion_en' => $chofer->descripcion_en,
+                'descripcion_pt' => $chofer->descripcion_pt,
+                'descripcion_zh' => $chofer->descripcion_zh,
+                'telefono' => $chofer->telefono,
+                'telefono_secundario' => $chofer->telefono_secundario,
+                'correo' => $chofer->correo,
+                'activo' => $chofer->activo,
+                'fondo' => $chofer->fondo,
+                'foto_url' => $chofer->foto ? Storage::disk('public')->url($chofer->foto) : null,
+                'vehiculo' => $chofer->vehiculo === null ? null : [
+                    'texto' => $this->textoVehiculo($chofer->vehiculo),
+                    'pasajeros' => $chofer->vehiculo->capacidad_pasajeros,
+                    'baul' => $chofer->vehiculo->capacidad_baul,
+                    'portaequipaje' => $chofer->vehiculo->portaequipaje,
+                ],
+                'horarios' => $chofer->horarios->map(fn ($horario) => [
+                    'id' => $horario->id,
+                    'dia' => $horario->dia,
+                    'empieza' => $this->hora($horario->empieza),
+                    'termina' => $this->hora($horario->termina),
+                ])->values()->all(),
+                'lugares' => $chofer->lugares->map(fn (Lugar $lugar) => [
+                    'id' => $lugar->id,
+                    'nombre' => $lugar->nombre,
+                    'ciudad' => $lugar->ciudad,
+                ])->values()->all(),
+            ],
+        ]);
+    }
+
     public function edit(Chofer $chofer): Response
     {
         $chofer->load('horarios', 'lugares');
@@ -122,6 +161,21 @@ class ChoferController extends Controller
         ]);
 
         return redirect()->route('drivers.index');
+    }
+
+    public function destroyFoto(Chofer $chofer): RedirectResponse
+    {
+        if ($chofer->foto) {
+            Storage::disk('public')->delete($chofer->foto);
+            $chofer->update(['foto' => null]);
+        }
+
+        Inertia::flash('toast', [
+            'type' => 'success',
+            'message' => 'Foto quitada correctamente.',
+        ]);
+
+        return redirect()->route('drivers.edit', $chofer);
     }
 
     public function destroy(Chofer $chofer): RedirectResponse

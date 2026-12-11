@@ -1,20 +1,9 @@
-import { Head, usePage } from '@inertiajs/react';
-import { Car, ChevronLeft, ChevronRight, ChevronUp, Clock, MapPin, Moon, Phone, Sun, User, X } from 'lucide-react';
+import { Head } from '@inertiajs/react';
+import { Car, ChevronLeft, ChevronRight, ChevronUp, Clock, MapPin, Phone, User, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { usePublicAppearance } from '@/hooks/use-appearance';
+import { ControlesPublicos, useTextos } from '@/components/controles-publicos';
 import drivers from '@/routes/drivers';
-
-const idiomas = [
-    { codigo: 'es', nombre: 'Español' },
-    { codigo: 'en', nombre: 'English' },
-    { codigo: 'pt', nombre: 'Português' },
-    { codigo: 'zh', nombre: '中文' },
-] as const;
-
-function useTextos(): Record<string, string> {
-    return usePage().props.textos;
-}
 
 function conNombre(texto: string, nombre: string): string {
     return texto.replaceAll(':nombre', nombre);
@@ -502,86 +491,10 @@ export default function DriverPage({ chofer }: { slug: string; chofer: ChoferPub
     return <PaginaChofer chofer={chofer} />;
 }
 
-function MenuIdioma() {
-    const textos = useTextos();
-    const locale = usePage().props.locale;
-    const [abierto, setAbierto] = useState(false);
-    const menu = useRef<HTMLDivElement>(null);
-    const actual = idiomas.find((idioma) => idioma.codigo === locale) ?? idiomas[0];
-
-    useEffect(() => {
-        if (!abierto) {
-            return;
-        }
-
-        function cerrar(event: MouseEvent) {
-            if (!menu.current?.contains(event.target as Node)) {
-                setAbierto(false);
-            }
-        }
-
-        function tecla(event: KeyboardEvent) {
-            if (event.key === 'Escape') {
-                setAbierto(false);
-            }
-        }
-
-        document.addEventListener('mousedown', cerrar);
-        document.addEventListener('keydown', tecla);
-
-        return () => {
-            document.removeEventListener('mousedown', cerrar);
-            document.removeEventListener('keydown', tecla);
-        };
-    }, [abierto]);
-
-    function elegir(codigo: string) {
-        document.cookie = `locale=${codigo};path=/;max-age=31536000;SameSite=Lax`;
-        window.location.reload();
-    }
-
-    return (
-        <div ref={menu} className="relative">
-            <button
-                type="button"
-                aria-haspopup="listbox"
-                aria-expanded={abierto}
-                aria-label={textos.idioma}
-                onClick={() => setAbierto((valor) => !valor)}
-                className="inline-flex cursor-pointer items-center rounded-full bg-neutral-950 px-3 py-1.5 text-sm text-white shadow-md ring-1 ring-white/80 hover:bg-neutral-800"
-            >
-                {actual.nombre}
-            </button>
-            {abierto && (
-                <ul
-                    role="listbox"
-                    className="absolute right-0 z-20 mt-2 min-w-36 overflow-hidden rounded-xl bg-neutral-950 py-1 text-sm text-white shadow-md ring-1 ring-white/80"
-                >
-                    {idiomas.map((idioma) => (
-                        <li key={idioma.codigo}>
-                            <button
-                                type="button"
-                                role="option"
-                                aria-selected={idioma.codigo === locale}
-                                onClick={() => elegir(idioma.codigo)}
-                                className="block w-full cursor-pointer px-3 py-2 text-left hover:bg-neutral-800"
-                            >
-                                {idioma.nombre}
-                            </button>
-                        </li>
-                    ))}
-                </ul>
-            )}
-        </div>
-    );
-}
-
 const fotosEncabezado = ['/images/ushuaia-header.jpg', '/images/stunning-ushuaia.jpg'];
 
 function PaginaChofer({ chofer }: { chofer: ChoferPublico }) {
-    const { resolvedAppearance, updateAppearance } = usePublicAppearance();
     const textos = useTextos();
-    const isDark = resolvedAppearance === 'dark';
     const cintaEncabezado = useRef<HTMLDivElement>(null);
     const arrastreEncabezado = useRef<{ x: number; left: number } | null>(null);
     const movioEncabezado = useRef(false);
@@ -744,18 +657,7 @@ function PaginaChofer({ chofer }: { chofer: ChoferPublico }) {
                     <div className="absolute inset-x-0 top-0 z-10">
                         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-4 sm:px-6 sm:py-6">
                             <p className="text-2xl font-semibold tracking-tight sm:text-3xl">Ushuaia</p>
-                            <div className="flex items-center gap-2">
-                                <MenuIdioma />
-                                <button
-                                    type="button"
-                                    onClick={() => updateAppearance(isDark ? 'light' : 'dark')}
-                                    className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full bg-neutral-950 px-3 py-1.5 text-sm text-white shadow-md ring-1 ring-white/80 hover:bg-neutral-800"
-                                    aria-label={isDark ? textos.activar_claro : textos.activar_oscuro}
-                                >
-                                    {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
-                                    {isDark ? textos.claro : textos.oscuro}
-                                </button>
-                            </div>
+                            <ControlesPublicos />
                         </div>
                     </div>
                     <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/40 to-transparent">

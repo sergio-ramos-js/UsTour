@@ -1,7 +1,9 @@
 import { Head } from '@inertiajs/react';
 import AppearanceTabs from '@/components/appearance-tabs';
 import Heading from '@/components/heading';
+import { migas } from '@/lib/migas';
 import { edit as editAppearance } from '@/routes/appearance';
+import { edit as editPerfil } from '@/routes/profile';
 
 export default function Appearance() {
     return (
@@ -22,11 +24,4 @@ export default function Appearance() {
     );
 }
 
-Appearance.layout = {
-    breadcrumbs: [
-        {
-            title: 'Appearance settings',
-            href: editAppearance(),
-        },
-    ],
-};
+Appearance.layout = migas({ title: 'Ajustes', href: editPerfil() }, { title: 'Apariencia', href: editAppearance() });

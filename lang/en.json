@@ -37,5 +37,12 @@
     "foto_anterior": "Previous photo",
     "foto_siguiente": "Next photo",
     "cerrar": "Close",
-    "subir": "Back to top"
+    "subir": "Back to top",
+    "inicio": "Home",
+    "inicio_1": "This is a tourist driver's page. You see the places they take you, the hours, how to reach them, and the vehicle.",
+    "inicio_2": "Each driver has their own address. You open it with the link they share.",
+    "inicio_chofer": "Are you a driver?",
+    "inicio_publicar": "If you want to publish your profile, contact me at",
+    "inicio_publicar_o": "or",
+    "inicio_publicar_fin": "."
 }

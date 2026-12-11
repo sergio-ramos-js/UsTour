@@ -4,7 +4,8 @@ import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { index } from '@/routes/vehiculos';
+import { migas } from '@/lib/migas';
+import { create, edit, index } from '@/routes/vehiculos';
 
 type VehiculoFormData = {
     id: number;
@@ -136,11 +137,10 @@ export default function VehiculoForm({ vehiculo }: { vehiculo: VehiculoFormData 
     );
 }
 
-VehiculoForm.layout = {
-    breadcrumbs: [
-        {
-            title: 'Vehículos',
-            href: index(),
-        },
-    ],
-};
+VehiculoForm.layout = ({ vehiculo }: { vehiculo: { id: number; marca: string; modelo: string } | null }) =>
+    vehiculo
+        ? migas(
+              { title: 'Vehículos', href: index() },
+              { title: `${vehiculo.marca} ${vehiculo.modelo}`, href: edit(vehiculo.id) },
+          )
+        : migas({ title: 'Vehículos', href: index() }, { title: 'Nuevo', href: create() });

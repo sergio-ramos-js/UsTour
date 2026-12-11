@@ -6,6 +6,7 @@ import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { migas } from '@/lib/migas';
 import { edit } from '@/routes/profile';
 import type { Auth } from '@/types';
 
@@ -95,11 +96,4 @@ export default function Profile() {
     );
 }
 
-Profile.layout = {
-    breadcrumbs: [
-        {
-            title: 'Profile settings',
-            href: edit(),
-        },
-    ],
-};
+Profile.layout = migas({ title: 'Ajustes', href: edit() }, { title: 'Perfil', href: edit() });

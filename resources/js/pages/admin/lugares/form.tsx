@@ -4,7 +4,8 @@ import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { index } from '@/routes/lugares';
+import { migas } from '@/lib/migas';
+import { create, edit, index } from '@/routes/lugares';
 
 type LugarFoto = {
     id: number;
@@ -155,11 +156,7 @@ export default function LugarForm({ lugar }: { lugar: LugarFormData | null }) {
     );
 }
 
-LugarForm.layout = {
-    breadcrumbs: [
-        {
-            title: 'Lugares',
-            href: index(),
-        },
-    ],
-};
+LugarForm.layout = ({ lugar }: { lugar: { id: number; nombre: string } | null }) =>
+    lugar
+        ? migas({ title: 'Lugares', href: index() }, { title: lugar.nombre, href: edit(lugar.id) })
+        : migas({ title: 'Lugares', href: index() }, { title: 'Nuevo', href: create() });

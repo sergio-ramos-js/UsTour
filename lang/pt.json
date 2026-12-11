@@ -37,5 +37,12 @@
     "foto_anterior": "Foto anterior",
     "foto_siguiente": "Próxima foto",
     "cerrar": "Fechar",
-    "subir": "Voltar ao início"
+    "subir": "Voltar ao início",
+    "inicio": "Início",
+    "inicio_1": "Esta é a página de um motorista de turismo. Ali você vê os lugares para onde ele te leva, os horários, o contato e o veículo.",
+    "inicio_2": "Cada motorista tem o próprio endereço. Você abre com o link que ele passa.",
+    "inicio_chofer": "Você é motorista?",
+    "inicio_publicar": "Se quer publicar seu perfil, fale comigo pelo",
+    "inicio_publicar_o": "ou por",
+    "inicio_publicar_fin": "."
 }

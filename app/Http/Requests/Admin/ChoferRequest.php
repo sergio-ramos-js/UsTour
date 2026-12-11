@@ -23,14 +23,9 @@ class ChoferRequest extends FormRequest
             'forgot-password',
             'reset-password',
             'two-factor-challenge',
-            'dashboard',
             'settings',
-            'drivers',
+            'admin',
             'up',
-            'create',
-            'edit',
-            'lugares',
-            'vehiculos',
         ];
     }
 

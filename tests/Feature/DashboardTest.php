@@ -19,6 +19,7 @@ test('authenticated users can visit the dashboard', function () {
     $response->assertInertia(fn ($page) => $page
         ->component('admin/dashboard')
         ->where('conteos.choferes', 0)
+        ->where('conteos.activos', 0)
         ->where('conteos.lugares', 0)
         ->where('conteos.vehiculos', 0));
 });
@@ -30,6 +31,11 @@ test('el dashboard cuenta lo cargado', function () {
         'nombre' => 'Marcos Benítez',
         'slug' => 'marcos-benitez',
         'activo' => true,
+    ]);
+    Chofer::query()->create([
+        'nombre' => 'Ana Ruiz',
+        'slug' => 'ana-ruiz',
+        'activo' => false,
     ]);
     Lugar::query()->create([
         'nombre' => 'Laguna Esmeralda',
@@ -46,7 +52,8 @@ test('el dashboard cuenta lo cargado', function () {
     $this->get(route('dashboard'))
         ->assertOk()
         ->assertInertia(fn ($page) => $page
-            ->where('conteos.choferes', 1)
+            ->where('conteos.choferes', 2)
+            ->where('conteos.activos', 1)
             ->where('conteos.lugares', 1)
             ->where('conteos.vehiculos', 1));
 });

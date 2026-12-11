@@ -16,7 +16,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { descripcionPorDefecto } from '@/lib/descripcion-chofer';
-import { index } from '@/routes/drivers';
+import { migas } from '@/lib/migas';
+import { create, detalle, edit, index } from '@/routes/drivers';
 import { create as nuevoLugar } from '@/routes/lugares';
 import { create as nuevoVehiculo } from '@/routes/vehiculos';
 import HorarioController from '@/actions/App/Http/Controllers/Admin/HorarioController';
@@ -449,6 +450,21 @@ export default function ChoferForm({
                                         {chofer?.foto_url && (
                                             <img src={chofer.foto_url} alt="" className="h-32 w-full rounded-md object-cover" />
                                         )}
+                                        {editing && chofer.foto_url && (
+                                            <Button
+                                                type="submit"
+                                                size="sm"
+                                                variant="destructive"
+                                                form="quitar-foto-chofer"
+                                                onClick={(event) => {
+                                                    if (!window.confirm('¿Quitar esta foto?')) {
+                                                        event.preventDefault();
+                                                    }
+                                                }}
+                                            >
+                                                Quitar foto
+                                            </Button>
+                                        )}
                                         <Input id="foto" name="foto" type="file" accept="image/*" />
                                         <InputError message={errors.foto} />
                                     </div>
@@ -589,6 +605,12 @@ export default function ChoferForm({
                         )}
                     </Form>
 
+                    {editing && chofer.foto_url && (
+                        <Form {...ChoferController.destroyFoto.form(chofer.slug)} id="quitar-foto-chofer" className="hidden">
+                            <span className="hidden" />
+                        </Form>
+                    )}
+
                     {editing && (
                         <div className="order-2 lg:col-start-2 lg:row-start-1">
                             <HorariosDelChofer slug={chofer.slug} horarios={chofer.horarios} />
@@ -602,11 +624,11 @@ export default function ChoferForm({
     );
 }
 
-ChoferForm.layout = {
-    breadcrumbs: [
-        {
-            title: 'Choferes',
-            href: index(),
-        },
-    ],
-};
+ChoferForm.layout = ({ chofer }: { chofer: { nombre: string; slug: string } | null }) =>
+    chofer
+        ? migas(
+              { title: 'Choferes', href: index() },
+              { title: chofer.nombre, href: detalle(chofer.slug) },
+              { title: 'Editar', href: edit(chofer.slug) },
+          )
+        : migas({ title: 'Choferes', href: index() }, { title: 'Nuevo', href: create() });

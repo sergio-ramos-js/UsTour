@@ -3,6 +3,68 @@
 use App\Models\Chofer;
 use App\Models\User;
 use App\Models\Vehiculo;
+use Database\Seeders\VehiculosComunesSeeder;
+
+test('el seeder carga los vehiculos comunes una sola vez', function () {
+    $this->seed(VehiculosComunesSeeder::class);
+    $this->seed(VehiculosComunesSeeder::class);
+
+    expect(Vehiculo::query()->count())->toBe(15)
+        ->and(Vehiculo::query()->where('marca', 'Toyota')->where('modelo', 'Hilux')->count())->toBe(1);
+});
+
+test('la lista de vehiculos busca y pagina de a 10', function () {
+    $this->actingAs(User::factory()->create());
+
+    Vehiculo::query()->create([
+        'marca' => 'Toyota',
+        'modelo' => 'Hilux',
+        'anio' => 2025,
+        'color' => 'Blanco',
+        'portaequipaje' => false,
+        'capacidad_pasajeros' => 5,
+    ]);
+
+    for ($numero = 1; $numero <= 10; $numero++) {
+        Vehiculo::query()->create([
+            'marca' => 'Fiat',
+            'modelo' => 'Modelo '.$numero,
+            'anio' => 2020,
+            'color' => 'Gris',
+            'portaequipaje' => false,
+            'capacidad_pasajeros' => 5,
+        ]);
+    }
+
+    $this->get(route('vehiculos.index'))
+        ->assertOk()
+        ->assertInertia(fn ($page) => $page
+            ->where('vehiculos.per_page', 10)
+            ->where('vehiculos.total', 11)
+            ->where('vehiculos.last_page', 2)
+            ->has('vehiculos.data', 10)
+            ->where('busqueda', ''));
+
+    $this->get(route('vehiculos.index', ['page' => 2]))
+        ->assertOk()
+        ->assertInertia(fn ($page) => $page
+            ->where('vehiculos.current_page', 2)
+            ->has('vehiculos.data', 1)
+            ->where('vehiculos.data.0.modelo', 'Hilux'));
+
+    $this->get(route('vehiculos.index', ['q' => 'Hilux']))
+        ->assertOk()
+        ->assertInertia(fn ($page) => $page
+            ->where('busqueda', 'Hilux')
+            ->where('vehiculos.total', 1)
+            ->where('vehiculos.data.0.marca', 'Toyota'));
+
+    $this->get(route('vehiculos.index', ['q' => 'Blanco']))
+        ->assertOk()
+        ->assertInertia(fn ($page) => $page
+            ->where('vehiculos.total', 1)
+            ->where('vehiculos.data.0.modelo', 'Hilux'));
+});
 
 test('un visitante no entra al catalogo de vehiculos', function () {
     $this->get(route('vehiculos.index'))->assertRedirect(route('login'));

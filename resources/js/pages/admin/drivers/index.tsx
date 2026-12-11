@@ -5,7 +5,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { create, edit, index } from '@/routes/drivers';
+import { migas } from '@/lib/migas';
+import { create, detalle, index } from '@/routes/drivers';
 
 type ChoferRow = {
     id: number;
@@ -99,11 +100,10 @@ export default function DriversIndex({ choferes, busqueda }: { choferes: PaginaC
                             <Link href={create()}>Nuevo chofer</Link>
                         </Button>
                     </div>
-                    <div className="rounded-xl border">
-
+                    <div className="overflow-hidden rounded-xl border">
                         <Table>
-                            <TableHeader>
-                                <TableRow>
+                            <TableHeader className="bg-neutral-100 dark:bg-neutral-800">
+                                <TableRow className="hover:bg-neutral-100 dark:hover:bg-neutral-800">
                                     <TableHead>Nombre y apellido</TableHead>
                                     <TableHead>Slug</TableHead>
                                     <TableHead>Vehículo</TableHead>
@@ -124,11 +124,11 @@ export default function DriversIndex({ choferes, busqueda }: { choferes: PaginaC
                                         <TableRow
                                             key={chofer.id}
                                             className="cursor-pointer"
-                                            onClick={() => router.visit(edit(chofer.slug))}
+                                            onClick={() => router.visit(detalle(chofer.slug))}
                                         >
                                             <TableCell>
                                                 <Link
-                                                    href={edit(chofer.slug)}
+                                                    href={detalle(chofer.slug)}
                                                     className="font-medium hover:underline"
                                                     onClick={(event) => event.stopPropagation()}
                                                 >
@@ -157,43 +157,38 @@ export default function DriversIndex({ choferes, busqueda }: { choferes: PaginaC
                             </TableBody>
                         </Table>
                     </div>
+
+                    {choferes.total > 0 && (
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                            <p className="text-sm text-muted-foreground">{resumen}</p>
+                            {choferes.last_page > 1 && (
+                                <div className="flex items-center gap-2">
+                                    <Button type="button" variant="outline" size="sm" disabled={choferes.current_page <= 1} onClick={() => ir(choferes.current_page - 1)}>
+                                        Anterior
+                                    </Button>
+                                    <span className="text-sm">
+                                        {choferes.current_page} de {choferes.last_page}
+                                    </span>
+                                    <Button
+                                        type="button"
+                                        variant="outline"
+                                        size="sm"
+                                        disabled={choferes.current_page >= choferes.last_page}
+                                        onClick={() => ir(choferes.current_page + 1)}
+                                    >
+                                        Siguiente
+                                    </Button>
+                                </div>
+                            )}
+                        </div>
+                    )}
                 </div>
-
-
-                {choferes.total > 0 && (
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                        <p className="text-sm text-muted-foreground">{resumen}</p>
-                        {choferes.last_page > 1 && (
-                            <div className="flex items-center gap-2">
-                                <Button type="button" variant="outline" size="sm" disabled={choferes.current_page <= 1} onClick={() => ir(choferes.current_page - 1)}>
-                                    Anterior
-                                </Button>
-                                <span className="text-sm">
-                                    {choferes.current_page} de {choferes.last_page}
-                                </span>
-                                <Button
-                                    type="button"
-                                    variant="outline"
-                                    size="sm"
-                                    disabled={choferes.current_page >= choferes.last_page}
-                                    onClick={() => ir(choferes.current_page + 1)}
-                                >
-                                    Siguiente
-                                </Button>
-                            </div>
-                        )}
-                    </div>
-                )}
             </div>
         </>
     );
 }
 
-DriversIndex.layout = {
-    breadcrumbs: [
-        {
-            title: 'Choferes',
-            href: index(),
-        },
-    ],
-};
+DriversIndex.layout = migas({
+    title: 'Choferes',
+    href: index(),
+});

@@ -37,5 +37,12 @@
     "foto_anterior": "上一张",
     "foto_siguiente": "下一张",
     "cerrar": "关闭",
-    "subir": "回到顶部"
+    "subir": "回到顶部",
+    "inicio": "首页",
+    "inicio_1": "这是旅游司机的页面。你可以查看目的地、时间、联系方式和车辆。",
+    "inicio_2": "每位司机有自己的地址。用司机分享的链接打开。",
+    "inicio_chofer": "您是司机吗？",
+    "inicio_publicar": "如果您想发布资料，请联系我：",
+    "inicio_publicar_o": "或",
+    "inicio_publicar_fin": "。"
 }

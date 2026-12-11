@@ -183,5 +183,6 @@ test('la pagina publica muestra los horarios del chofer', function () {
 
 test('reserved addresses are not treated as a driver slug', function () {
     $this->get('/login')->assertOk();
-    $this->get('/drivers')->assertRedirect(route('login'));
+    $this->get('/admin')->assertRedirect('/admin/dashboard');
+    $this->get('/admin/drivers')->assertRedirect(route('login'));
 });

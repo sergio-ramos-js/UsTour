@@ -16,7 +16,7 @@ class HandleAppearance
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $publica = $request->routeIs('drivers.show');
+        $publica = $request->routeIs('drivers.show', 'home');
 
         View::share('appearanceScope', $publica ? 'public' : 'admin');
         View::share('appearance', $request->cookie($publica ? 'appearance_public' : 'appearance') ?? 'system');

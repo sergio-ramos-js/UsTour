@@ -16,6 +16,7 @@ class DashboardController extends Controller
         return Inertia::render('admin/dashboard', [
             'conteos' => [
                 'choferes' => Chofer::query()->count(),
+                'activos' => Chofer::query()->where('activo', true)->count(),
                 'lugares' => Lugar::query()->count(),
                 'vehiculos' => Vehiculo::query()->count(),
             ],

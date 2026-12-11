@@ -1,5 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import { Button } from '@/components/ui/button';
+import { migas } from '@/lib/migas';
 import { create, edit, index } from '@/routes/lugares';
 
 type LugarRow = {
@@ -52,11 +53,7 @@ export default function LugaresIndex({ lugares }: { lugares: LugarRow[] }) {
     );
 }
 
-LugaresIndex.layout = {
-    breadcrumbs: [
-        {
-            title: 'Lugares',
-            href: index(),
-        },
-    ],
-};
+LugaresIndex.layout = migas({
+    title: 'Lugares',
+    href: index(),
+});
