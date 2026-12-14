@@ -7,7 +7,6 @@ use App\Http\Controllers\Admin\LugarController;
 use App\Http\Controllers\Admin\VehiculoController;
 use Illuminate\Support\Facades\Route;
 
-
 Route::redirect('admin', '/admin/dashboard');
 
 Route::prefix('admin')->middleware(['auth', 'verified'])->group(function () {
@@ -16,6 +15,12 @@ Route::prefix('admin')->middleware(['auth', 'verified'])->group(function () {
     Route::resource('drivers', ChoferController::class)
         ->except(['show'])
         ->parameters(['drivers' => 'chofer']);
+
+    Route::get('drivers/{chofer}/tarjeta/pdf', [ChoferController::class, 'tarjetaPdf'])
+        ->name('drivers.tarjeta.pdf');
+
+    Route::get('drivers/{chofer}/tarjeta', [ChoferController::class, 'tarjeta'])
+        ->name('drivers.tarjeta');
 
     Route::get('drivers/{chofer}', [ChoferController::class, 'detalle'])
         ->name('drivers.detalle');

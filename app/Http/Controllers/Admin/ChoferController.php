@@ -7,13 +7,16 @@ use App\Http\Requests\Admin\ChoferRequest;
 use App\Models\Chofer;
 use App\Models\Lugar;
 use App\Models\Vehiculo;
+use App\Tarjetas\TarjetaDeChofer;
+use App\Tarjetas\TarjetaPdf;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
-use Illuminate\Support\Carbon;
 
 class ChoferController extends Controller
 {
@@ -79,6 +82,19 @@ class ChoferController extends Controller
         return redirect()->route('drivers.index');
     }
 
+    public function tarjeta(Chofer $chofer, TarjetaDeChofer $tarjeta): View
+    {
+        return view('admin.drivers.tarjeta', [
+            ...$tarjeta->datos($chofer),
+            'descarga' => route('drivers.tarjeta.pdf', $chofer),
+        ]);
+    }
+
+    public function tarjetaPdf(Chofer $chofer, TarjetaPdf $pdf): \Symfony\Component\HttpFoundation\Response
+    {
+        return $pdf->descarga($chofer);
+    }
+
     public function detalle(Chofer $chofer): Response
     {
         $chofer->load(['horarios', 'lugares', 'vehiculo']);
@@ -137,7 +153,7 @@ class ChoferController extends Controller
                 'fondo' => $chofer->fondo,
                 'vehiculo_id' => $chofer->vehiculo_id,
                 'foto_url' => $chofer->foto ? Storage::disk('public')->url($chofer->foto) : null,
-                'horarios' => $chofer->horarios->map(fn($horario) => [
+                'horarios' => $chofer->horarios->map(fn ($horario) => [
                     'id' => $horario->id,
                     'dia' => $horario->dia,
                     'empieza' => $this->hora($horario->empieza),
@@ -227,7 +243,7 @@ class ChoferController extends Controller
         $suffix = 2;
 
         while ($this->slugTaken($slug, $ignore)) {
-            $slug = $base . '-' . $suffix;
+            $slug = $base.'-'.$suffix;
             $suffix++;
         }
 
@@ -241,7 +257,7 @@ class ChoferController extends Controller
         }
 
         return Chofer::query()
-            ->when($ignore, fn($query) => $query->whereKeyNot($ignore->id))
+            ->when($ignore, fn ($query) => $query->whereKeyNot($ignore->id))
             ->where('slug', $slug)
             ->exists();
     }

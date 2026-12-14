@@ -2,7 +2,7 @@ import { Head, Link } from '@inertiajs/react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { migas } from '@/lib/migas';
-import { detalle, edit, index } from '@/routes/drivers';
+import { detalle, edit, index, tarjeta } from '@/routes/drivers';
 
 type Horario = {
     id: number;
@@ -98,7 +98,7 @@ export default function DetalleChofer({ chofer }: { chofer: ChoferDetalle }) {
         <>
             <Head title={chofer.nombre} />
             <div className="flex h-full flex-1 flex-col gap-3 p-4">
-                <div className="flex max-w-2xl items-center justify-between gap-3">
+                <div className="flex max-w-2xl flex-wrap items-center justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-3">
                         <img
                             src={chofer.foto_url ?? '/images/chofer-sin-foto.jpg'}
@@ -120,9 +120,21 @@ export default function DetalleChofer({ chofer }: { chofer: ChoferDetalle }) {
                             {chofer.activo ? 'Activo' : 'Inactivo'}
                         </Badge>
                     </div>
-                    <Button asChild size="sm">
-                        <Link href={edit(chofer.slug)}>Editar</Link>
-                    </Button>
+                    <div className="flex shrink-0 items-center gap-2">
+                        <Button asChild size="sm" variant="outline">
+                            <a href={`/${chofer.slug}`} target="_blank" rel="noreferrer">
+                                Ver página
+                            </a>
+                        </Button>
+                        <Button asChild size="sm" variant="outline">
+                            <a href={tarjeta.url(chofer.slug)} target="_blank" rel="noreferrer">
+                                Tarjeta
+                            </a>
+                        </Button>
+                        <Button asChild size="sm">
+                            <Link href={edit(chofer.slug)}>Editar</Link>
+                        </Button>
+                    </div>
                 </div>
 
                 <dl className="max-w-2xl divide-y rounded-xl border text-sm">

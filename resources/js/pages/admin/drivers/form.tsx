@@ -1,8 +1,11 @@
 import { Form, Head, Link, usePage } from '@inertiajs/react';
-import { useRef, useState } from 'react';
+import { Car, ChevronDown, Clock, MapPin, Phone, User } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import ChoferController from '@/actions/App/Http/Controllers/Admin/ChoferController';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import {
     Dialog,
     DialogClose,
@@ -67,14 +70,10 @@ function HorariosNuevos({ errors }: { errors: Record<string, string> }) {
     const siguiente = useRef(1);
 
     return (
-        <section className="space-y-4 ">
-            <div>
-                <h2 className="text-md font-semibold">Horarios</h2>
-                <p className="text-sm text-muted-foreground">
-                    El día puede ser un texto, por ejemplo “Lunes a sábado”. La hora de fin es opcional.
-                    Se guardan al crear el chofer.
-                </p>
-            </div>
+        <section className="space-y-4">
+            <p className="text-sm text-muted-foreground">
+                El día puede ser un texto, por ejemplo “Lunes a sábado”. La hora de fin es opcional. Se guardan al crear el chofer.
+            </p>
 
             {filas.map((fila, index) => (
                 <div key={fila} className="space-y-3 rounded-md border p-4">
@@ -129,12 +128,7 @@ function HorariosDelChofer({ slug, horarios }: { slug: string; horarios: Horario
 
     return (
         <section className="space-y-4">
-            <div>
-                <h2 className="text-md font-semibold">Horarios</h2>
-                <p className="text-sm text-muted-foreground">
-                    El día puede ser un texto, por ejemplo “Lunes a sábado”.
-                </p>
-            </div>
+            <p className="text-sm text-muted-foreground">El día puede ser un texto, por ejemplo “Lunes a sábado”.</p>
 
             {horarios.map((horario) => (
                 <div key={horario.id} className="space-y-3 rounded-md border p-4">
@@ -319,27 +313,19 @@ function VehiculoDelChofer({
 function LugaresDelChofer({ lugares }: { lugares: LugarOpcion[] }) {
     if (lugares.length === 0) {
         return (
-            <section className="space-y-2 border-t pt-6">
-                <h2 className="text-md font-semibold">Lugares</h2>
-                <p className="text-sm text-muted-foreground">
-                    Todavía no hay lugares en el catálogo.{' '}
-                    <Link href={nuevoLugar()} className="underline">
-                        Cargar el primero
-                    </Link>
-                    .
-                </p>
-            </section>
+            <p className="text-sm text-muted-foreground">
+                Todavía no hay lugares en el catálogo.{' '}
+                <Link href={nuevoLugar()} className="underline">
+                    Cargar el primero
+                </Link>
+                .
+            </p>
         );
     }
 
     return (
-        <section className="space-y-3 border-t pt-6">
-            <div>
-                <h2 className="text-md font-semibold">Lugares</h2>
-                <p className="text-sm text-muted-foreground">
-                    Marcá los que este chofer ofrece. El número define el orden en su página.
-                </p>
-            </div>
+        <div className="space-y-3">
+            <p className="text-sm text-muted-foreground">Marcá los que este chofer ofrece. El número define el orden en su página.</p>
             <ul className="space-y-2">
                 {lugares.map((lugar) => (
                     <li key={lugar.id} className="flex items-center gap-3">
@@ -366,7 +352,114 @@ function LugaresDelChofer({ lugares }: { lugares: LugarOpcion[] }) {
                     </li>
                 ))}
             </ul>
-        </section>
+        </div>
+    );
+}
+
+const idFormulario = 'editar-chofer';
+
+function ContactoDelChofer({
+    chofer,
+    errors,
+    form,
+}: {
+    chofer: ChoferFormData | null;
+    errors: Record<string, string>;
+    form?: string;
+}) {
+    return (
+        <div className="grid gap-4 border-t pt-4">
+            <h3 className="flex items-center gap-2 text-sm font-semibold">
+                <Phone className="size-4" aria-hidden="true" />
+                Contacto
+            </h3>
+            <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid gap-2">
+                    <Label htmlFor="telefono">Teléfono</Label>
+                    <Input id="telefono" name="telefono" form={form} defaultValue={chofer?.telefono ?? ''} />
+                    <InputError message={errors.telefono} />
+                </div>
+                <div className="grid gap-2">
+                    <Label htmlFor="telefono_secundario">Otro teléfono</Label>
+                    <Input
+                        id="telefono_secundario"
+                        name="telefono_secundario"
+                        form={form}
+                        defaultValue={chofer?.telefono_secundario ?? ''}
+                    />
+                    <InputError message={errors.telefono_secundario} />
+                </div>
+            </div>
+            <div className="grid gap-2">
+                <Label htmlFor="correo">Correo</Label>
+                <Input id="correo" name="correo" type="email" form={form} defaultValue={chofer?.correo ?? ''} />
+                <InputError message={errors.correo} />
+            </div>
+        </div>
+    );
+}
+
+function Traducciones({ chofer, errors }: { chofer: ChoferFormData | null; errors: Record<string, string> }) {
+    const [abiertas, setAbiertas] = useState(
+        () => Boolean(chofer?.descripcion_en?.trim() || chofer?.descripcion_pt?.trim() || chofer?.descripcion_zh?.trim()),
+    );
+
+    useEffect(() => {
+        if (errors.descripcion_en || errors.descripcion_pt || errors.descripcion_zh) {
+            setAbiertas(true);
+        }
+    }, [errors.descripcion_en, errors.descripcion_pt, errors.descripcion_zh]);
+
+    return (
+        <Collapsible open={abiertas} onOpenChange={setAbiertas}>
+            <CollapsibleTrigger type="button" className="flex items-center gap-2 text-sm font-medium">
+                <ChevronDown className={`size-4 transition-transform ${abiertas ? 'rotate-180' : ''}`} />
+                Traducciones
+            </CollapsibleTrigger>
+            <CollapsibleContent className="mt-3 grid gap-4">
+                {(
+                    [
+                        ['descripcion_en', 'Descripción en inglés'],
+                        ['descripcion_pt', 'Descripción en portugués'],
+                        ['descripcion_zh', 'Descripción en chino'],
+                    ] as const
+                ).map(([campo, etiqueta]) => (
+                    <div key={campo} className="grid gap-2">
+                        <Label htmlFor={`chofer-${campo}`}>{etiqueta}</Label>
+                        <textarea
+                            id={`chofer-${campo}`}
+                            name={campo}
+                            defaultValue={chofer?.[campo] ?? ''}
+                            rows={2}
+                            className="border-input w-full rounded-md border bg-transparent px-3 py-2 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]"
+                        />
+                        <InputError message={errors[campo]} />
+                    </div>
+                ))}
+                <p className="text-sm text-muted-foreground">
+                    Si un idioma queda vacío, se muestra la descripción en español. Si la de español también está vacía, se usa el texto de ejemplo.
+                </p>
+            </CollapsibleContent>
+        </Collapsible>
+    );
+}
+
+function HorariosYContacto({ chofer }: { chofer: ChoferFormData }) {
+    const errors = usePage().props.errors as Record<string, string>;
+
+    return (
+        <Card className="order-2 gap-4 bg-neutral-100 py-5 dark:bg-neutral-800 [&_input]:bg-background [&_textarea]:bg-background [&_[data-slot=select-trigger]]:bg-background lg:col-start-2 lg:row-start-1">
+            <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                    <Clock className="size-5" aria-hidden="true" />
+                    Horarios
+                </CardTitle>
+            </CardHeader>
+            <CardContent className="grid gap-4">
+                <HorariosDelChofer slug={chofer.slug} horarios={chofer.horarios} />
+                <ContactoDelChofer chofer={chofer} errors={errors} form={idFormulario} />
+            </CardContent>
+        </Card>
     );
 }
 
@@ -384,120 +477,95 @@ export default function ChoferForm({
     return (
         <>
             <Head title={editing ? 'Editar chofer' : 'Nuevo chofer'} />
-            <div className="mx-auto flex w-full max-w-2xl flex-col gap-6 p-4 lg:max-w-5xl">
+            <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 p-4">
                 <div>
                     <h1 className="text-xl font-semibold">{editing ? 'Editar chofer' : 'Nuevo chofer'}</h1>
-                    <p className="text-muted-foreground">
-                        Estos datos son los que ve el turista en la página pública.
-                    </p>
+                    <p className="text-muted-foreground">Estos datos son los que ve el turista en la página pública.</p>
                 </div>
 
-                <div className="flex flex-col gap-6 lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-14 lg:gap-y-8">
+                <div className="grid items-start gap-4 lg:grid-cols-2">
                     <Form
                         {...(editing ? ChoferController.update.form(chofer.slug) : ChoferController.store.form())}
+                        id={idFormulario}
                         className="contents"
                     >
                         {({ processing, errors }) => (
                             <>
-                                <div className="order-1 space-y-6 lg:col-start-1 lg:row-start-1">
-                                    <div className="grid gap-2">
-                                        <Label htmlFor="nombre">Nombre y apellido</Label>
-                                        <Input id="nombre" name="nombre" defaultValue={chofer?.nombre ?? ''} required />
-                                        <InputError message={errors.nombre} />
-                                    </div>
-
-                                    <div className="grid gap-2">
-                                        <Label htmlFor="slug">URL slug</Label>
-                                        <Input
-                                            id="slug"
-                                            name="slug"
-                                            defaultValue={chofer?.slug ?? ''}
-                                            placeholder="juan-perez"
-                                        />
-                                        <p className="text-xs text-muted-foreground">
-                                            Si la dejás vacía, se arma con el nombre. La página queda en /juan-perez.
-                                        </p>
-                                        <InputError message={errors.slug} />
-                                    </div>
-
-
-
-                                    <div className="grid gap-4 sm:grid-cols-2">
+                                <Card className="order-1 gap-4 bg-neutral-100 py-5 dark:bg-neutral-800 [&_input]:bg-background [&_textarea]:bg-background [&_[data-slot=select-trigger]]:bg-background lg:col-start-1 lg:row-start-1">
+                                    <CardHeader>
+                                        <CardTitle className="flex items-center gap-2">
+                                            <User className="size-5" aria-hidden="true" />
+                                            Chofer
+                                        </CardTitle>
+                                    </CardHeader>
+                                    <CardContent className="grid gap-4">
                                         <div className="grid gap-2">
-                                            <Label htmlFor="telefono">Teléfono</Label>
-                                            <Input id="telefono" name="telefono" defaultValue={chofer?.telefono ?? ''} />
-                                            <InputError message={errors.telefono} />
+                                            <Label htmlFor="nombre">Nombre y apellido</Label>
+                                            <Input id="nombre" name="nombre" defaultValue={chofer?.nombre ?? ''} required />
+                                            <InputError message={errors.nombre} />
                                         </div>
                                         <div className="grid gap-2">
-                                            <Label htmlFor="telefono_secundario">Otro teléfono</Label>
-                                            <Input
-                                                id="telefono_secundario"
-                                                name="telefono_secundario"
-                                                defaultValue={chofer?.telefono_secundario ?? ''}
-                                            />
-                                            <InputError message={errors.telefono_secundario} />
+                                            <Label htmlFor="slug">URL slug</Label>
+                                            <Input id="slug" name="slug" defaultValue={chofer?.slug ?? ''} placeholder="juan-perez" />
+                                            <p className="text-xs text-muted-foreground">
+                                                Si la dejás vacía, se arma con el nombre. La página queda en /juan-perez.
+                                            </p>
+                                            <InputError message={errors.slug} />
                                         </div>
-                                    </div>
-
-                                    <div className="grid gap-2">
-                                        <Label htmlFor="correo">Correo</Label>
-                                        <Input id="correo" name="correo" type="email" defaultValue={chofer?.correo ?? ''} />
-                                        <InputError message={errors.correo} />
-                                    </div>
-
-                                    <div className="grid gap-2">
-                                        <Label htmlFor="foto">Foto</Label>
-                                        {chofer?.foto_url && (
-                                            <img src={chofer.foto_url} alt="" className="h-32 w-full rounded-md object-cover" />
-                                        )}
-                                        {editing && chofer.foto_url && (
-                                            <Button
-                                                type="submit"
-                                                size="sm"
-                                                variant="destructive"
-                                                form="quitar-foto-chofer"
-                                                onClick={(event) => {
-                                                    if (!window.confirm('¿Quitar esta foto?')) {
-                                                        event.preventDefault();
-                                                    }
-                                                }}
-                                            >
-                                                Quitar foto
-                                            </Button>
-                                        )}
-                                        <Input id="foto" name="foto" type="file" accept="image/*" />
-                                        <InputError message={errors.foto} />
-                                    </div>
-
-                                    <div className="grid gap-2">
-                                        <Label>Imagen de Fondo de la tarjeta</Label>
-                                        <div className="flex gap-4 text-sm">
-                                            <label className="flex items-center gap-2">
-                                                <input
-                                                    type="radio"
-                                                    name="fondo"
-                                                    value="masculino"
-                                                    defaultChecked={(chofer?.fondo ?? 'masculino') === 'masculino'}
+                                        <div className="grid gap-2">
+                                            <Label htmlFor="foto">Foto</Label>
+                                            <div className="flex items-center gap-3">
+                                                <img
+                                                    src={chofer?.foto_url ?? '/images/chofer-sin-foto.jpg'}
+                                                    alt=""
+                                                    className="size-16 rounded-full object-cover"
                                                 />
-                                                Masculino
-                                            </label>
-                                            <label className="flex items-center gap-2">
-                                                <input
-                                                    type="radio"
-                                                    name="fondo"
-                                                    value="femenino"
-                                                    defaultChecked={chofer?.fondo === 'femenino'}
-                                                />
-                                                Femenino
-                                            </label>
+                                                <div className="grid min-w-0 flex-1 gap-2">
+                                                    <Input id="foto" name="foto" type="file" accept="image/*" />
+                                                    {editing && chofer.foto_url && (
+                                                        <Button
+                                                            type="submit"
+                                                            size="sm"
+                                                            variant="destructive"
+                                                            form="quitar-foto-chofer"
+                                                            className="w-fit"
+                                                            onClick={(event) => {
+                                                                if (!window.confirm('¿Quitar esta foto?')) {
+                                                                    event.preventDefault();
+                                                                }
+                                                            }}
+                                                        >
+                                                            Quitar foto
+                                                        </Button>
+                                                    )}
+                                                </div>
+                                            </div>
+                                            <InputError message={errors.foto} />
                                         </div>
-                                        <p className="text-sm text-muted-foreground">
-                                            Es la foto de fondo de la card. La redonda sigue siendo la que subas.
-                                        </p>
-                                        <InputError message={errors.fondo} />
-                                    </div>
-
-                                    <div className="grid gap-4">
+                                        <div className="grid gap-2">
+                                            <Label>Fondo de la tarjeta</Label>
+                                            <div className="flex gap-4 text-sm">
+                                                <label className="flex items-center gap-2">
+                                                    <input
+                                                        type="radio"
+                                                        name="fondo"
+                                                        value="masculino"
+                                                        defaultChecked={(chofer?.fondo ?? 'masculino') === 'masculino'}
+                                                    />
+                                                    Masculino
+                                                </label>
+                                                <label className="flex items-center gap-2">
+                                                    <input
+                                                        type="radio"
+                                                        name="fondo"
+                                                        value="femenino"
+                                                        defaultChecked={chofer?.fondo === 'femenino'}
+                                                    />
+                                                    Femenino
+                                                </label>
+                                            </div>
+                                            <InputError message={errors.fondo} />
+                                        </div>
                                         <div className="grid gap-2">
                                             <Label htmlFor="descripcion">Descripción</Label>
                                             <textarea
@@ -505,68 +573,65 @@ export default function ChoferForm({
                                                 name="descripcion"
                                                 defaultValue={chofer?.descripcion ?? ''}
                                                 placeholder={descripcionPorDefecto}
-                                                rows={4}
+                                                rows={3}
                                                 className="border-input placeholder:text-muted-foreground w-full rounded-md border bg-transparent px-3 py-2 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]"
                                             />
                                             <InputError message={errors.descripcion} />
                                         </div>
-                                        {(
-                                            [
-                                                ['descripcion_en', 'Descripción en inglés'],
-                                                ['descripcion_pt', 'Descripción en portugués'],
-                                                ['descripcion_zh', 'Descripción en chino'],
-                                            ] as const
-                                        ).map(([campo, etiqueta]) => (
-                                            <div key={campo} className="grid gap-2">
-                                                <Label htmlFor={`chofer-${campo}`}>{etiqueta}</Label>
-                                                <textarea
-                                                    id={`chofer-${campo}`}
-                                                    name={campo}
-                                                    defaultValue={chofer?.[campo] ?? ''}
-                                                    rows={1}
-                                                    className="border-input w-full rounded-md border bg-transparent px-3 py-2 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]"
-                                                />
-                                                <InputError message={errors[campo]} />
-                                            </div>
-                                        ))}
-                                        <p className="text-sm text-muted-foreground">
-                                            Si un idioma queda vacío, se muestra la descripción en español. Si la de español también está vacía, se usa el texto de ejemplo.
-                                        </p>
-                                    </div>
-
-                                    <VehiculoDelChofer
-                                        vehiculos={vehiculos}
-                                        elegido={chofer?.vehiculo_id ?? null}
-                                        error={errors.vehiculo_id}
-                                    />
-                                </div>
+                                        <Traducciones chofer={chofer} errors={errors} />
+                                    </CardContent>
+                                </Card>
 
                                 {!editing && (
-                                    <div className="order-2 lg:col-start-2 lg:row-start-1">
-                                        <HorariosNuevos errors={errors} />
-                                    </div>
+                                    <Card className="order-2 gap-4 bg-neutral-100 py-5 dark:bg-neutral-800 [&_input]:bg-background [&_textarea]:bg-background [&_[data-slot=select-trigger]]:bg-background lg:col-start-2 lg:row-start-1">
+                                        <CardHeader>
+                                            <CardTitle className="flex items-center gap-2">
+                                                <Clock className="size-5" aria-hidden="true" />
+                                                Horarios
+                                            </CardTitle>
+                                        </CardHeader>
+                                        <CardContent className="grid gap-4">
+                                            <HorariosNuevos errors={errors} />
+                                            <ContactoDelChofer chofer={chofer} errors={errors} />
+                                        </CardContent>
+                                    </Card>
                                 )}
 
-                                <div className="order-3 lg:col-span-2 lg:row-start-2">
-                                    <LugaresDelChofer lugares={lugares} />
-                                </div>
+                                <Card className="order-3 gap-4 bg-neutral-100 py-5 dark:bg-neutral-800 [&_input]:bg-background [&_textarea]:bg-background [&_[data-slot=select-trigger]]:bg-background lg:col-start-1 lg:row-start-2">
+                                    <CardHeader>
+                                        <CardTitle className="flex items-center gap-2">
+                                            <Car className="size-5" aria-hidden="true" />
+                                            Vehículo
+                                        </CardTitle>
+                                    </CardHeader>
+                                    <CardContent>
+                                        <VehiculoDelChofer
+                                            vehiculos={vehiculos}
+                                            elegido={chofer?.vehiculo_id ?? null}
+                                            error={errors.vehiculo_id}
+                                        />
+                                    </CardContent>
+                                </Card>
 
-                                <div className="order-4 space-y-4 lg:col-span-2 lg:row-start-3">
+                                <Card className="order-4 gap-4 bg-neutral-100 py-5 dark:bg-neutral-800 [&_input]:bg-background [&_textarea]:bg-background [&_[data-slot=select-trigger]]:bg-background lg:col-start-2 lg:row-start-2">
+                                    <CardHeader>
+                                        <CardTitle className="flex items-center gap-2">
+                                            <MapPin className="size-5" aria-hidden="true" />
+                                            Lugares
+                                        </CardTitle>
+                                    </CardHeader>
+                                    <CardContent>
+                                        <LugaresDelChofer lugares={lugares} />
+                                    </CardContent>
+                                </Card>
+
+                                <div className="order-5 flex flex-col gap-4 lg:col-span-2 lg:row-start-3">
                                     <label className="flex items-center gap-2 text-sm">
                                         <input type="checkbox" name="activo" value="1" defaultChecked={chofer?.activo ?? true} />
                                         Activo. Si lo desmarcás, el turista ve el aviso de página no disponible.
                                     </label>
-
-                                    <div className="flex items-center gap-3 mt-2">
+                                    <div className="flex items-center gap-3">
                                         <Button disabled={processing}>{editing ? 'Guardar' : 'Crear'}</Button>
-                                        <Button variant="outline" asChild>
-                                            <Link href={index()}>Volver</Link>
-                                        </Button>
-                                        {editing && (
-                                            <a className="text-sm underline" href={`/${chofer.slug}`} target="_blank" rel="noreferrer">
-                                                Ver página
-                                            </a>
-                                        )}
                                         {editing && (
                                             <Dialog>
                                                 <DialogTrigger asChild>
@@ -575,9 +640,7 @@ export default function ChoferForm({
                                                     </Button>
                                                 </DialogTrigger>
                                                 <DialogContent>
-                                                    <DialogTitle>
-                                                        ¿Seguro que querés eliminar a {chofer.nombre}?
-                                                    </DialogTitle>
+                                                    <DialogTitle>¿Seguro que querés eliminar a {chofer.nombre}?</DialogTitle>
                                                     <DialogDescription>
                                                         Se borran la página pública y los horarios. Esta acción no se puede deshacer.
                                                     </DialogDescription>
@@ -599,7 +662,6 @@ export default function ChoferForm({
                                             </Dialog>
                                         )}
                                     </div>
-
                                 </div>
                             </>
                         )}
@@ -611,13 +673,7 @@ export default function ChoferForm({
                         </Form>
                     )}
 
-                    {editing && (
-                        <div className="order-2 lg:col-start-2 lg:row-start-1">
-                            <HorariosDelChofer slug={chofer.slug} horarios={chofer.horarios} />
-                        </div>
-                    )}
-
-
+                    {editing && <HorariosYContacto chofer={chofer} />}
                 </div>
             </div>
         </>
