@@ -96,4 +96,7 @@ export default function Profile() {
     );
 }
 
-Profile.layout = migas({ title: 'Ajustes', href: edit() }, { title: 'Perfil', href: edit() });
+Profile.layout = migas(
+    { title: 'Ajustes', href: edit() },
+    { title: 'Perfil', href: edit() },
+);

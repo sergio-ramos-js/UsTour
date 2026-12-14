@@ -243,6 +243,10 @@ class TarjetaPdf
             $y = (int) round(($alto - $recorteAlto) * 0.28);
         }
 
+        if ($recorteAncho < 1 || $recorteAlto < 1) {
+            throw new RuntimeException('No se pudo armar la foto de la tarjeta.');
+        }
+
         $destino = imagecreatetruecolor($recorteAncho, $recorteAlto);
         if ($destino === false) {
             throw new RuntimeException('No se pudo armar la foto de la tarjeta.');
@@ -267,18 +271,30 @@ class TarjetaPdf
 
         $limiteArriba = (int) ($alto * 0.28);
         for ($y = 0; $y < $limiteArriba; $y++) {
-            $fuerza = 0.28 * (1 - ($y / $limiteArriba));
-            $color = imagecolorallocatealpha($imagen, 0, 0, 0, (int) round(127 * (1 - $fuerza)));
-            imageline($imagen, 0, $y, $ancho, $y, $color);
+            $fuerza = 0.28 * (1 - ($y / max(1, $limiteArriba)));
+            $color = imagecolorallocatealpha($imagen, 0, 0, 0, $this->alpha($fuerza));
+            if ($color !== false) {
+                imageline($imagen, 0, $y, $ancho, $y, $color);
+            }
         }
 
         $inicio = (int) ($alto * 0.38);
         $tramo = max(1, $alto - $inicio);
         for ($y = $inicio; $y < $alto; $y++) {
             $fuerza = 0.88 * (($y - $inicio) / $tramo);
-            $color = imagecolorallocatealpha($imagen, 12, 10, 9, (int) round(127 * (1 - $fuerza)));
-            imageline($imagen, 0, $y, $ancho, $y, $color);
+            $color = imagecolorallocatealpha($imagen, 12, 10, 9, $this->alpha($fuerza));
+            if ($color !== false) {
+                imageline($imagen, 0, $y, $ancho, $y, $color);
+            }
         }
+    }
+
+    /**
+     * @return int<0, 127>
+     */
+    private function alpha(float $fuerza): int
+    {
+        return max(0, min(127, (int) round(127 * (1 - $fuerza))));
     }
 
     private function autoBlanco(): string

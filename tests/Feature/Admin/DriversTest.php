@@ -1,10 +1,10 @@
 <?php
 
 use App\Models\Chofer;
-use Database\Seeders\ChoferesEjemploSeeder;
-use Database\Seeders\VehiculosComunesSeeder;
 use App\Models\User;
 use App\Models\Vehiculo;
+use Database\Seeders\ChoferesEjemploSeeder;
+use Database\Seeders\VehiculosComunesSeeder;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 

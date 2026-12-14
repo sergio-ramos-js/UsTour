@@ -3,7 +3,14 @@ import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from '@/components/ui/table';
 import { migas } from '@/lib/migas';
 import { create, edit, index } from '@/routes/vehiculos';
 
@@ -25,7 +32,13 @@ type PaginaVehiculos = {
     to: number | null;
 };
 
-export default function VehiculosIndex({ vehiculos, busqueda }: { vehiculos: PaginaVehiculos; busqueda: string }) {
+export default function VehiculosIndex({
+    vehiculos,
+    busqueda,
+}: {
+    vehiculos: PaginaVehiculos;
+    busqueda: string;
+}) {
     const [texto, setTexto] = useState(busqueda);
 
     useEffect(() => {
@@ -61,10 +74,17 @@ export default function VehiculosIndex({ vehiculos, busqueda }: { vehiculos: Pag
             query.page = page;
         }
 
-        router.get(index.url({ query }), {}, { preserveState: true, preserveScroll: true });
+        router.get(
+            index.url({ query }),
+            {},
+            { preserveState: true, preserveScroll: true },
+        );
     }
 
-    const vacio = busqueda === '' ? 'Todavía no hay vehículos.' : 'Ningún vehículo coincide con la búsqueda.';
+    const vacio =
+        busqueda === ''
+            ? 'Todavía no hay vehículos.'
+            : 'Ningún vehículo coincide con la búsqueda.';
     const resumen =
         vehiculos.total === 0
             ? ''
@@ -80,7 +100,10 @@ export default function VehiculosIndex({ vehiculos, busqueda }: { vehiculos: Pag
             <div className="flex h-full flex-1 flex-col gap-4 p-4">
                 <div>
                     <h1 className="text-xl font-semibold">Vehículos</h1>
-                    <p className="text-muted-foreground">El catálogo de modelos. Después se elige uno en la ficha de cada chofer.</p>
+                    <p className="text-muted-foreground">
+                        El catálogo de modelos. Después se elige uno en la ficha
+                        de cada chofer.
+                    </p>
                 </div>
 
                 <div className="flex max-w-9/12 flex-col gap-2">
@@ -90,7 +113,9 @@ export default function VehiculosIndex({ vehiculos, busqueda }: { vehiculos: Pag
                             <Input
                                 id="buscar"
                                 value={texto}
-                                onChange={(event) => setTexto(event.target.value)}
+                                onChange={(event) =>
+                                    setTexto(event.target.value)
+                                }
                                 placeholder="Marca, modelo, color o año"
                             />
                         </div>
@@ -112,7 +137,10 @@ export default function VehiculosIndex({ vehiculos, busqueda }: { vehiculos: Pag
                             <TableBody>
                                 {vehiculos.data.length === 0 ? (
                                     <TableRow>
-                                        <TableCell colSpan={5} className="text-muted-foreground py-8 text-center">
+                                        <TableCell
+                                            colSpan={5}
+                                            className="py-8 text-center text-muted-foreground"
+                                        >
                                             {vacio}
                                         </TableCell>
                                     </TableRow>
@@ -121,21 +149,33 @@ export default function VehiculosIndex({ vehiculos, busqueda }: { vehiculos: Pag
                                         <TableRow
                                             key={vehiculo.id}
                                             className="cursor-pointer"
-                                            onClick={() => router.visit(edit(vehiculo.id))}
+                                            onClick={() =>
+                                                router.visit(edit(vehiculo.id))
+                                            }
                                         >
                                             <TableCell>
                                                 <Link
                                                     href={edit(vehiculo.id)}
                                                     className="font-medium hover:underline"
-                                                    onClick={(event) => event.stopPropagation()}
+                                                    onClick={(event) =>
+                                                        event.stopPropagation()
+                                                    }
                                                 >
                                                     {vehiculo.marca}
                                                 </Link>
                                             </TableCell>
-                                            <TableCell>{vehiculo.modelo}</TableCell>
-                                            <TableCell>{vehiculo.anio ?? 'Sin año'}</TableCell>
-                                            <TableCell>{vehiculo.color ?? 'Sin color'}</TableCell>
-                                            <TableCell>{vehiculo.capacidad_pasajeros}</TableCell>
+                                            <TableCell>
+                                                {vehiculo.modelo}
+                                            </TableCell>
+                                            <TableCell>
+                                                {vehiculo.anio ?? 'Sin año'}
+                                            </TableCell>
+                                            <TableCell>
+                                                {vehiculo.color ?? 'Sin color'}
+                                            </TableCell>
+                                            <TableCell>
+                                                {vehiculo.capacidad_pasajeros}
+                                            </TableCell>
                                         </TableRow>
                                     ))
                                 )}
@@ -145,7 +185,9 @@ export default function VehiculosIndex({ vehiculos, busqueda }: { vehiculos: Pag
 
                     {vehiculos.total > 0 && (
                         <div className="flex flex-wrap items-center justify-between gap-3">
-                            <p className="text-sm text-muted-foreground">{resumen}</p>
+                            <p className="text-sm text-muted-foreground">
+                                {resumen}
+                            </p>
                             {vehiculos.last_page > 1 && (
                                 <div className="flex items-center gap-2">
                                     <Button
@@ -153,19 +195,27 @@ export default function VehiculosIndex({ vehiculos, busqueda }: { vehiculos: Pag
                                         variant="outline"
                                         size="sm"
                                         disabled={vehiculos.current_page <= 1}
-                                        onClick={() => ir(vehiculos.current_page - 1)}
+                                        onClick={() =>
+                                            ir(vehiculos.current_page - 1)
+                                        }
                                     >
                                         Anterior
                                     </Button>
                                     <span className="text-sm">
-                                        {vehiculos.current_page} de {vehiculos.last_page}
+                                        {vehiculos.current_page} de{' '}
+                                        {vehiculos.last_page}
                                     </span>
                                     <Button
                                         type="button"
                                         variant="outline"
                                         size="sm"
-                                        disabled={vehiculos.current_page >= vehiculos.last_page}
-                                        onClick={() => ir(vehiculos.current_page + 1)}
+                                        disabled={
+                                            vehiculos.current_page >=
+                                            vehiculos.last_page
+                                        }
+                                        onClick={() =>
+                                            ir(vehiculos.current_page + 1)
+                                        }
                                     >
                                         Siguiente
                                     </Button>

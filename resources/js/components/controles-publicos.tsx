@@ -26,9 +26,15 @@ export function ControlesPublicos() {
                 type="button"
                 onClick={() => updateAppearance(isDark ? 'light' : 'dark')}
                 className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full bg-neutral-950 px-3 py-1.5 text-sm text-white shadow-md ring-1 ring-white/80 hover:bg-neutral-800"
-                aria-label={isDark ? textos.activar_claro : textos.activar_oscuro}
+                aria-label={
+                    isDark ? textos.activar_claro : textos.activar_oscuro
+                }
             >
-                {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
+                {isDark ? (
+                    <Sun className="size-4" />
+                ) : (
+                    <Moon className="size-4" />
+                )}
                 {isDark ? textos.claro : textos.oscuro}
             </button>
         </div>
@@ -40,7 +46,8 @@ function MenuIdioma() {
     const locale = usePage().props.locale;
     const [abierto, setAbierto] = useState(false);
     const menu = useRef<HTMLDivElement>(null);
-    const actual = idiomas.find((idioma) => idioma.codigo === locale) ?? idiomas[0];
+    const actual =
+        idiomas.find((idioma) => idioma.codigo === locale) ?? idiomas[0];
 
     useEffect(() => {
         if (!abierto) {

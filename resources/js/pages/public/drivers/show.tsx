@@ -1,9 +1,18 @@
 import { Head } from '@inertiajs/react';
-import { Car, ChevronLeft, ChevronRight, ChevronUp, Clock, MapPin, Phone, User, X } from 'lucide-react';
+import {
+    Car,
+    ChevronLeft,
+    ChevronRight,
+    ChevronUp,
+    Clock,
+    MapPin,
+    Phone,
+    User,
+    X,
+} from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ControlesPublicos, useTextos } from '@/components/controles-publicos';
-import drivers from '@/routes/drivers';
 
 function conNombre(texto: string, nombre: string): string {
     return texto.replaceAll(':nombre', nombre);
@@ -34,7 +43,7 @@ type ChoferPublico = {
     horarios: HorarioPublico[] | null;
     vehiculo: VehiculoPublico | null;
     lugares: LugarPublico[];
-}
+};
 
 type VehiculoPublico = {
     marca: string;
@@ -44,20 +53,20 @@ type VehiculoPublico = {
     capacidad_pasajeros: number;
     capacidad_baul: string | null;
     portaequipaje: boolean;
-}
+};
 
 type LugarPublico = {
     nombre: string;
     descripcion: string | null;
     fotos: string[];
-}
+};
 
 type HorarioPublico = {
     dia: string;
     empieza: string;
     termina: string;
     // nota: string | null;
-}
+};
 
 /* const schedules = [
     { day: 'Lunes a sábado', from: '09:00', to: '18:00' },
@@ -71,7 +80,9 @@ function PlaceCard({ place }: { place: LugarPublico }) {
             <div className="space-y-1 p-4">
                 <h3 className="font-semibold">{place.nombre}</h3>
                 {place.descripcion && (
-                    <p className="text-sm text-neutral-600 dark:text-neutral-300">{place.descripcion}</p>
+                    <p className="text-sm text-neutral-600 dark:text-neutral-300">
+                        {place.descripcion}
+                    </p>
                 )}
             </div>
         </article>
@@ -111,7 +122,10 @@ function FotosDelLugar({ nombre, fotos }: { nombre: string; fotos: string[] }) {
         }
 
         const siguiente = (posicion() + hacia + fotos.length) % fotos.length;
-        nodo.scrollTo({ left: siguiente * nodo.clientWidth, behavior: 'smooth' });
+        nodo.scrollTo({
+            left: siguiente * nodo.clientWidth,
+            behavior: 'smooth',
+        });
     }
 
     function alDesplazar() {
@@ -123,7 +137,10 @@ function FotosDelLugar({ nombre, fotos }: { nombre: string; fotos: string[] }) {
             return;
         }
 
-        arrastre.current = { x: event.clientX, left: event.currentTarget.scrollLeft };
+        arrastre.current = {
+            x: event.clientX,
+            left: event.currentTarget.scrollLeft,
+        };
         movio.current = false;
     }
 
@@ -156,8 +173,14 @@ function FotosDelLugar({ nombre, fotos }: { nombre: string; fotos: string[] }) {
     }
 
     function cerrarLuz() {
-        if (abierta !== null && cinta.current && cinta.current.clientWidth > 0) {
-            cinta.current.scrollTo({ left: abierta * cinta.current.clientWidth });
+        if (
+            abierta !== null &&
+            cinta.current &&
+            cinta.current.clientWidth > 0
+        ) {
+            cinta.current.scrollTo({
+                left: abierta * cinta.current.clientWidth,
+            });
             setIndice(abierta);
         }
 
@@ -177,7 +200,9 @@ function FotosDelLugar({ nombre, fotos }: { nombre: string; fotos: string[] }) {
             const nodo = cinta.current;
 
             if (nodo && nodo.clientWidth > 0) {
-                const destino = Math.round(nodo.scrollLeft / nodo.clientWidth) * nodo.clientWidth;
+                const destino =
+                    Math.round(nodo.scrollLeft / nodo.clientWidth) *
+                    nodo.clientWidth;
                 nodo.scrollTo({ left: destino, behavior: 'smooth' });
             }
 
@@ -211,9 +236,13 @@ function FotosDelLugar({ nombre, fotos }: { nombre: string; fotos: string[] }) {
                 onPointerUp={alSoltar}
                 onPointerCancel={alCancelar}
                 tabIndex={varias ? 0 : undefined}
-                aria-label={varias ? conNombre(textos.fotos_de, nombre) : undefined}
-                className={`flex overflow-x-auto select-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
-                    arrastrando ? 'cursor-grabbing snap-none [&_button]:cursor-grabbing' : 'snap-x snap-mandatory'
+                aria-label={
+                    varias ? conNombre(textos.fotos_de, nombre) : undefined
+                }
+                className={`flex [scrollbar-width:none] overflow-x-auto select-none [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ${
+                    arrastrando
+                        ? 'cursor-grabbing snap-none [&_button]:cursor-grabbing'
+                        : 'snap-x snap-mandatory'
                 }`}
             >
                 {fotos.map((url, i) =>
@@ -234,7 +263,11 @@ function FotosDelLugar({ nombre, fotos }: { nombre: string; fotos: string[] }) {
                                 draggable={false}
                                 className="h-full w-full object-cover"
                                 onError={() =>
-                                    setFallidas((actual) => (actual.includes(i) ? actual : [...actual, i]))
+                                    setFallidas((actual) =>
+                                        actual.includes(i)
+                                            ? actual
+                                            : [...actual, i],
+                                    )
                                 }
                             />
                         </button>
@@ -395,7 +428,9 @@ function LuzDeFoto({
             onClick={alCerrar}
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 outline-none"
         >
-            <p className="absolute top-4 left-4 max-w-[70%] text-sm text-white">{nombre}</p>
+            <p className="absolute top-4 left-4 max-w-[70%] text-sm text-white">
+                {nombre}
+            </p>
             <button
                 type="button"
                 onClick={(event) => {
@@ -483,7 +518,12 @@ function PaginaNoEncontrada() {
     );
 }
 
-export default function DriverPage({ chofer }: { slug: string; chofer: ChoferPublico | null }) {
+export default function DriverPage({
+    chofer,
+}: {
+    slug: string;
+    chofer: ChoferPublico | null;
+}) {
     if (!chofer) {
         return <PaginaNoEncontrada />;
     }
@@ -491,7 +531,10 @@ export default function DriverPage({ chofer }: { slug: string; chofer: ChoferPub
     return <PaginaChofer chofer={chofer} />;
 }
 
-const fotosEncabezado = ['/images/ushuaia-header.jpg', '/images/stunning-ushuaia.jpg'];
+const fotosEncabezado = [
+    '/images/ushuaia-header.jpg',
+    '/images/stunning-ushuaia.jpg',
+];
 
 function PaginaChofer({ chofer }: { chofer: ChoferPublico }) {
     const textos = useTextos();
@@ -519,8 +562,13 @@ function PaginaChofer({ chofer }: { chofer: ChoferPublico }) {
             return;
         }
 
-        const siguiente = (posicionEncabezado() + hacia + fotosEncabezado.length) % fotosEncabezado.length;
-        nodo.scrollTo({ left: siguiente * nodo.clientWidth, behavior: 'smooth' });
+        const siguiente =
+            (posicionEncabezado() + hacia + fotosEncabezado.length) %
+            fotosEncabezado.length;
+        nodo.scrollTo({
+            left: siguiente * nodo.clientWidth,
+            behavior: 'smooth',
+        });
     }
 
     function irAEncabezado(indice: number) {
@@ -565,7 +613,10 @@ function PaginaChofer({ chofer }: { chofer: ChoferPublico }) {
             return;
         }
 
-        arrastreEncabezado.current = { x: event.clientX, left: event.currentTarget.scrollLeft };
+        arrastreEncabezado.current = {
+            x: event.clientX,
+            left: event.currentTarget.scrollLeft,
+        };
         movioEncabezado.current = false;
     }
 
@@ -586,7 +637,8 @@ function PaginaChofer({ chofer }: { chofer: ChoferPublico }) {
             event.currentTarget.setPointerCapture(event.pointerId);
         }
 
-        event.currentTarget.scrollLeft = arrastreEncabezado.current.left - delta;
+        event.currentTarget.scrollLeft =
+            arrastreEncabezado.current.left - delta;
     }
 
     function alSoltarEncabezado() {
@@ -609,7 +661,9 @@ function PaginaChofer({ chofer }: { chofer: ChoferPublico }) {
         const nodo = cintaEncabezado.current;
 
         if (nodo && nodo.clientWidth > 0) {
-            const destino = Math.round(nodo.scrollLeft / nodo.clientWidth) * nodo.clientWidth;
+            const destino =
+                Math.round(nodo.scrollLeft / nodo.clientWidth) *
+                nodo.clientWidth;
             nodo.scrollTo({ left: destino, behavior: 'smooth' });
         }
 
@@ -633,14 +687,18 @@ function PaginaChofer({ chofer }: { chofer: ChoferPublico }) {
                 <header className="relative bg-neutral-950 text-white">
                     <div
                         ref={cintaEncabezado}
-                        onScroll={() => setIndiceEncabezado(posicionEncabezado())}
+                        onScroll={() =>
+                            setIndiceEncabezado(posicionEncabezado())
+                        }
                         onPointerDown={alPresionarEncabezado}
                         onPointerMove={alMoverEncabezado}
                         onPointerUp={alSoltarEncabezado}
                         onPointerCancel={alCancelarEncabezado}
                         aria-label={textos.alt_encabezado}
-                        className={`flex h-[80vh] overflow-x-auto select-none sm:h-[95vh] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
-                            arrastrandoEncabezado ? 'cursor-grabbing snap-none' : 'snap-x snap-mandatory'
+                        className={`flex h-[80vh] [scrollbar-width:none] overflow-x-auto select-none [-ms-overflow-style:none] sm:h-[95vh] [&::-webkit-scrollbar]:hidden ${
+                            arrastrandoEncabezado
+                                ? 'cursor-grabbing snap-none'
+                                : 'snap-x snap-mandatory'
                         }`}
                     >
                         {fotosEncabezado.map((src) => (
@@ -656,13 +714,18 @@ function PaginaChofer({ chofer }: { chofer: ChoferPublico }) {
                     <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/50 to-transparent" />
                     <div className="absolute inset-x-0 top-0 z-10">
                         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-4 sm:px-6 sm:py-6">
-                            <p className="text-2xl font-semibold tracking-tight sm:text-3xl">Ushuaia</p>
+                            <p className="text-2xl font-semibold tracking-tight sm:text-3xl">
+                                Ushuaia
+                            </p>
                             <ControlesPublicos />
                         </div>
                     </div>
                     <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/40 to-transparent">
                         <div className="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-6 sm:gap-4 sm:px-6 sm:py-10">
-                            <h1 translate="no" className="notranslate text-4xl font-semibold tracking-tight sm:text-6xl lg:text-7xl">
+                            <h1
+                                translate="no"
+                                className="notranslate text-4xl font-semibold tracking-tight sm:text-6xl lg:text-7xl"
+                            >
                                 UsTour
                             </h1>
                             <p className="max-w-2xl text-sm leading-relaxed text-white/90 sm:text-base">
@@ -702,7 +765,11 @@ function PaginaChofer({ chofer }: { chofer: ChoferPublico }) {
                                 key={src}
                                 type="button"
                                 aria-label={`${indice + 1} / ${fotosEncabezado.length}`}
-                                aria-current={indice === indiceEncabezado ? 'true' : undefined}
+                                aria-current={
+                                    indice === indiceEncabezado
+                                        ? 'true'
+                                        : undefined
+                                }
                                 onClick={() => {
                                     irAEncabezado(indice);
                                     programarEncabezado();
@@ -711,7 +778,9 @@ function PaginaChofer({ chofer }: { chofer: ChoferPublico }) {
                             >
                                 <span
                                     className={`rounded-full ${
-                                        indice === indiceEncabezado ? 'size-3 bg-white' : 'size-2.5 bg-white/50'
+                                        indice === indiceEncabezado
+                                            ? 'size-3 bg-white'
+                                            : 'size-2.5 bg-white/50'
                                     }`}
                                 />
                             </button>
@@ -733,26 +802,40 @@ function PaginaChofer({ chofer }: { chofer: ChoferPublico }) {
                         >
                             <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-white to-transparent dark:from-neutral-900" />
                             <h2 className="absolute right-5 bottom-2 left-5 flex items-center gap-2 text-lg font-semibold">
-                                <User className="size-5 shrink-0" aria-hidden="true" />
+                                <User
+                                    className="size-5 shrink-0"
+                                    aria-hidden="true"
+                                />
                                 {textos.chofer}
                             </h2>
                         </div>
                         <div className="relative px-5 pt-5 pb-5">
                             <img
-                                src={chofer.foto_url ?? '/images/chofer-sin-foto.jpg'}
+                                src={
+                                    chofer.foto_url ??
+                                    '/images/chofer-sin-foto.jpg'
+                                }
                                 alt=""
                                 className="absolute -top-8 right-5 size-16 rounded-full object-cover ring-4 ring-white dark:ring-neutral-900"
                             />
-                            <p className="pr-20 text-xl font-medium">{chofer.nombre}</p>
+                            <p className="pr-20 text-xl font-medium">
+                                {chofer.nombre}
+                            </p>
                             <p className="mt-3 text-sm whitespace-pre-line text-neutral-600 dark:text-neutral-300">
-                                {chofer.descripcion?.trim() || textos.descripcion_defecto}
+                                {chofer.descripcion?.trim() ||
+                                    textos.descripcion_defecto}
                             </p>
                             {chofer.whatsapp && (
                                 <a
                                     href={`https://wa.me/${chofer.whatsapp}`}
-                                    className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-medium text-neutral-600 dark:text-black hover:bg-[#1DA851]"
+                                    className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-medium text-neutral-600 hover:bg-[#1DA851] dark:text-black"
                                 >
-                                    <svg viewBox="0 0 24 24" className="size-4" aria-hidden="true" fill="currentColor">
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        className="size-4"
+                                        aria-hidden="true"
+                                        fill="currentColor"
+                                    >
                                         <path d="M20.5 3.5A11 11 0 0 0 2.1 16.8L1 23l6.3-1.1A11 11 0 0 0 12 23a11 11 0 0 0 8.5-19.5zM12 21a9 9 0 0 1-4.6-1.3l-.3-.2-3.7.6.6-3.6-.2-.3A9 9 0 1 1 12 21zm5-6.7c-.3-.1-1.6-.8-1.8-.9s-.4-.1-.6.1-.7.9-.8 1-.3.2-.6.1a7.4 7.4 0 0 1-2.2-1.4 8.2 8.2 0 0 1-1.5-1.9c-.2-.3 0-.4.1-.6l.4-.5.2-.3a.5.5 0 0 0 0-.5c-.1-.1-.6-1.5-.8-2s-.4-.5-.6-.5h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4.1c.5.2 1 .4 1.5.5a3.6 3.6 0 0 0 1.7.1 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.2-.3-.2-.6-.4z" />
                                     </svg>
                                     {textos.whatsapp}
@@ -771,7 +854,10 @@ function PaginaChofer({ chofer }: { chofer: ChoferPublico }) {
                         >
                             <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-white to-transparent dark:from-neutral-900" />
                             <h2 className="absolute right-5 bottom-2 left-5 flex items-center gap-2 text-lg font-semibold">
-                                <Clock className="size-5 shrink-0" aria-hidden="true" />
+                                <Clock
+                                    className="size-5 shrink-0"
+                                    aria-hidden="true"
+                                />
                                 {textos.horarios}
                             </h2>
                         </div>
@@ -782,11 +868,15 @@ function PaginaChofer({ chofer }: { chofer: ChoferPublico }) {
                         ) : (
                             <ul className="mt-3 space-y-2 px-5 text-sm">
                                 {chofer.horarios.map((horario, index) => (
-                                    <li key={`${horario.dia}-${horario.empieza}-${index}`}>
+                                    <li
+                                        key={`${horario.dia}-${horario.empieza}-${index}`}
+                                    >
                                         <div className="flex justify-between gap-4">
                                             <span>{horario.dia}</span>
                                             <span className="text-neutral-600 dark:text-neutral-300">
-                                                {horario.termina ? `${horario.empieza} ${textos.a} ${horario.termina}` : horario.empieza}
+                                                {horario.termina
+                                                    ? `${horario.empieza} ${textos.a} ${horario.termina}`
+                                                    : horario.empieza}
                                             </span>
                                         </div>
                                         {/* {horario.nota && <p className="text-neutral-500">{horario.nota}</p>} */}
@@ -795,7 +885,10 @@ function PaginaChofer({ chofer }: { chofer: ChoferPublico }) {
                             </ul>
                         )}
                         <h2 className="mt-4 flex items-center gap-2 border-t border-neutral-200 px-5 pt-4 text-base font-semibold dark:border-neutral-800">
-                            <Phone className="size-4 shrink-0" aria-hidden="true" />
+                            <Phone
+                                className="size-4 shrink-0"
+                                aria-hidden="true"
+                            />
                             {textos.contacto}
                         </h2>
                         <dl className="mt-3 space-y-2 px-5 pb-5 text-sm">
@@ -817,11 +910,17 @@ function PaginaChofer({ chofer }: { chofer: ChoferPublico }) {
                     <section className="overflow-hidden rounded-2xl border border-neutral-200 bg-white transition-colors duration-200 hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-neutral-500">
                         <div
                             className="relative h-48 bg-cover bg-center"
-                            style={{ backgroundImage: "url('/images/vehiculo-prueba.jpg')" }}
+                            style={{
+                                backgroundImage:
+                                    "url('/images/vehiculo-prueba.jpg')",
+                            }}
                         >
                             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/55 to-white dark:via-neutral-900/70 dark:to-neutral-900" />
                             <h2 className="absolute right-5 bottom-0 left-5 flex items-center gap-2 text-lg font-semibold">
-                                <Car className="size-5 shrink-0" aria-hidden="true" />
+                                <Car
+                                    className="size-5 shrink-0"
+                                    aria-hidden="true"
+                                />
                                 {textos.vehiculo}
                             </h2>
                         </div>
@@ -831,7 +930,9 @@ function PaginaChofer({ chofer }: { chofer: ChoferPublico }) {
                                     <div className="flex justify-between gap-4">
                                         <dt>{textos.marca_modelo_anio}</dt>
                                         <dd>
-                                            {chofer.vehiculo.marca}, {chofer.vehiculo.modelo}, {chofer.vehiculo.anio ?? '—'}
+                                            {chofer.vehiculo.marca},{' '}
+                                            {chofer.vehiculo.modelo},{' '}
+                                            {chofer.vehiculo.anio ?? '—'}
                                         </dd>
                                     </div>
                                     <div className="flex justify-between gap-4">
@@ -840,15 +941,27 @@ function PaginaChofer({ chofer }: { chofer: ChoferPublico }) {
                                     </div>
                                     <div className="flex justify-between gap-4">
                                         <dt>{textos.pasajeros}</dt>
-                                        <dd>{chofer.vehiculo.capacidad_pasajeros}</dd>
+                                        <dd>
+                                            {
+                                                chofer.vehiculo
+                                                    .capacidad_pasajeros
+                                            }
+                                        </dd>
                                     </div>
                                     <div className="flex justify-between gap-3">
                                         <dt>{textos.baul}</dt>
-                                        <dd>{chofer.vehiculo.capacidad_baul || '—'}</dd>
+                                        <dd>
+                                            {chofer.vehiculo.capacidad_baul ||
+                                                '—'}
+                                        </dd>
                                     </div>
                                     <div className="flex justify-between gap-4">
                                         <dt>{textos.portaequipaje}</dt>
-                                        <dd>{chofer.vehiculo.portaequipaje ? textos.si : textos.no}</dd>
+                                        <dd>
+                                            {chofer.vehiculo.portaequipaje
+                                                ? textos.si
+                                                : textos.no}
+                                        </dd>
                                     </div>
                                 </dl>
                             ) : (
@@ -869,7 +982,10 @@ function PaginaChofer({ chofer }: { chofer: ChoferPublico }) {
                         >
                             <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-white to-transparent dark:from-neutral-900" />
                             <h2 className="absolute right-5 bottom-2 left-5 flex items-center gap-2 text-lg font-semibold">
-                                <MapPin className="size-5 shrink-0" aria-hidden="true" />
+                                <MapPin
+                                    className="size-5 shrink-0"
+                                    aria-hidden="true"
+                                />
                                 {textos.viajes}
                             </h2>
                         </div>
@@ -890,11 +1006,16 @@ function PaginaChofer({ chofer }: { chofer: ChoferPublico }) {
                 <section className="mx-auto max-w-5xl px-6 pb-12">
                     <h2 className="text-lg font-semibold">{textos.lugares}</h2>
                     {chofer.lugares.length === 0 ? (
-                        <p className="mt-4 text-sm text-neutral-600 dark:text-neutral-300">{textos.sin_lugares}</p>
+                        <p className="mt-4 text-sm text-neutral-600 dark:text-neutral-300">
+                            {textos.sin_lugares}
+                        </p>
                     ) : (
                         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                             {chofer.lugares.map((lugar, index) => (
-                                <PlaceCard key={`${lugar.nombre}-${index}`} place={lugar} />
+                                <PlaceCard
+                                    key={`${lugar.nombre}-${index}`}
+                                    place={lugar}
+                                />
                             ))}
                         </div>
                     )}

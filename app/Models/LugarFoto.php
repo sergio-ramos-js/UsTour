@@ -6,6 +6,10 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property string $archivo
+ * @property int $orden
+ */
 #[Fillable(['lugar_id', 'archivo', 'orden'])]
 class LugarFoto extends Model
 {
@@ -21,6 +25,9 @@ class LugarFoto extends Model
         ];
     }
 
+    /**
+     * @return BelongsTo<Lugar, $this>
+     */
     public function lugar(): BelongsTo
     {
         return $this->belongsTo(Lugar::class);

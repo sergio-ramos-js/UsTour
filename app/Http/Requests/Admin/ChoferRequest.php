@@ -66,31 +66,35 @@ class ChoferRequest extends FormRequest
      */
     private function horariosParaGuardar(): ?array
     {
-        $filas = collect($this->input('horarios', []))
-            ->filter(function ($fila) {
-                if (! is_array($fila)) {
-                    return false;
-                }
+        $entrada = $this->input('horarios', []);
+        if (! is_array($entrada)) {
+            return null;
+        }
 
-                return collect([
-                    'dia',
-                    'empieza',
-                    'termina',
-                    // 'nota',
-                ])->contains(fn (string $campo) => filled($fila[$campo] ?? null));
-            })
-            ->map(function (array $fila) {
-                // $nota = trim((string) ($fila['nota'] ?? ''));
+        $filas = [];
 
-                return [
-                    'dia' => trim((string) ($fila['dia'] ?? '')),
-                    'empieza' => filled($fila['empieza'] ?? null) ? $fila['empieza'] : null,
-                    'termina' => filled($fila['termina'] ?? null) ? $fila['termina'] : null,
-                    // 'nota' => $nota === '' ? null : $nota,
-                ];
-            })
-            ->values()
-            ->all();
+        foreach ($entrada as $fila) {
+            if (! is_array($fila)) {
+                continue;
+            }
+
+            $tieneAlgo = collect([
+                'dia',
+                'empieza',
+                'termina',
+                // 'nota',
+            ])->contains(fn (string $campo) => filled($fila[$campo] ?? null));
+
+            if (! $tieneAlgo) {
+                continue;
+            }
+
+            $filas[] = [
+                'dia' => trim((string) ($fila['dia'] ?? '')),
+                'empieza' => filled($fila['empieza'] ?? null) ? (string) $fila['empieza'] : null,
+                'termina' => filled($fila['termina'] ?? null) ? (string) $fila['termina'] : null,
+            ];
+        }
 
         return $filas === [] ? null : $filas;
     }
@@ -109,14 +113,23 @@ class ChoferRequest extends FormRequest
      */
     private function lugaresElegidos(): ?array
     {
-        $filas = collect($this->input('lugares', []))
-            ->filter(fn ($fila) => is_array($fila) && filter_var($fila['elegido'] ?? false, FILTER_VALIDATE_BOOLEAN))
-            ->map(fn (array $fila) => [
+        $entrada = $this->input('lugares', []);
+        if (! is_array($entrada)) {
+            return null;
+        }
+
+        $filas = [];
+
+        foreach ($entrada as $fila) {
+            if (! is_array($fila) || ! filter_var($fila['elegido'] ?? false, FILTER_VALIDATE_BOOLEAN)) {
+                continue;
+            }
+
+            $filas[] = [
                 'id' => (int) $fila['id'],
                 'orden' => filled($fila['orden'] ?? null) ? (int) $fila['orden'] : 0,
-            ])
-            ->values()
-            ->all();
+            ];
+        }
 
         return $filas === [] ? null : $filas;
     }

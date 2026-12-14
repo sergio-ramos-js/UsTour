@@ -31,7 +31,7 @@ test('un admin carga horarios al crear el chofer', function () {
     expect($chofer->horarios)->toHaveCount(1)
         ->and($horario->dia)->toBe('Lunes a sábado')
         ->and(substr((string) $horario->empieza, 0, 5))->toBe('09:00');
-        // ->and($horario->nota)->toBe('Con reserva');
+    // ->and($horario->nota)->toBe('Con reserva');
 });
 
 test('al crear el chofer la hora de fin no puede ser anterior', function () {
@@ -107,7 +107,7 @@ test('un admin carga corrige y borra un horario', function () {
             ->where('chofer.horarios.0.dia', 'Lunes a sábado')
             ->where('chofer.horarios.0.empieza', '09:00')
             ->where('chofer.horarios.0.termina', '18:00'));
-            // ->where('chofer.horarios.0.nota', 'Con reserva'));
+    // ->where('chofer.horarios.0.nota', 'Con reserva'));
 
     $this->put(route('drivers.horarios.update', [$chofer, $horario]), [
         'dia' => 'Domingo',
@@ -118,7 +118,7 @@ test('un admin carga corrige y borra un horario', function () {
 
     expect($horario->refresh()->dia)->toBe('Domingo')
         ->and($horario->termina)->toBeNull();
-        // ->and($horario->nota)->toBeNull();
+    // ->and($horario->nota)->toBeNull();
 
     $this->delete(route('drivers.horarios.destroy', [$chofer, $horario]))
         ->assertRedirect(route('drivers.edit', $chofer));

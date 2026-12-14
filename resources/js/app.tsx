@@ -7,7 +7,8 @@ import AuthLayout from '@/layouts/auth-layout';
 import SettingsLayout from '@/layouts/settings/layout';
 
 const desdeEntorno = import.meta.env.VITE_APP_NAME;
-const appName = desdeEntorno && desdeEntorno !== 'Laravel' ? desdeEntorno : 'UsTour';
+const appName =
+    desdeEntorno && desdeEntorno !== 'Laravel' ? desdeEntorno : 'UsTour';
 
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),

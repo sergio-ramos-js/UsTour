@@ -18,7 +18,11 @@ type VehiculoFormData = {
     capacidad_baul: string | null;
 };
 
-export default function VehiculoForm({ vehiculo }: { vehiculo: VehiculoFormData | null }) {
+export default function VehiculoForm({
+    vehiculo,
+}: {
+    vehiculo: VehiculoFormData | null;
+}) {
     const editing = vehiculo !== null;
     const anioMaximo = new Date().getFullYear() + 1;
 
@@ -27,14 +31,19 @@ export default function VehiculoForm({ vehiculo }: { vehiculo: VehiculoFormData 
             <Head title={editing ? 'Editar vehículo' : 'Nuevo vehículo'} />
             <div className="mx-auto flex w-full max-w-2xl flex-col gap-6 p-4">
                 <div>
-                    <h1 className="text-xl font-semibold">{editing ? 'Editar vehículo' : 'Nuevo vehículo'}</h1>
+                    <h1 className="text-xl font-semibold">
+                        {editing ? 'Editar vehículo' : 'Nuevo vehículo'}
+                    </h1>
                     <p className="text-muted-foreground">
-                        Este modelo queda en el catálogo y se puede asignar a varios choferes.
+                        Este modelo queda en el catálogo y se puede asignar a
+                        varios choferes.
                     </p>
                 </div>
 
                 <Form
-                    {...(editing ? VehiculoController.update.form(vehiculo.id) : VehiculoController.store.form())}
+                    {...(editing
+                        ? VehiculoController.update.form(vehiculo.id)
+                        : VehiculoController.store.form())}
                     className="space-y-6"
                 >
                     {({ processing, errors }) => (
@@ -42,12 +51,22 @@ export default function VehiculoForm({ vehiculo }: { vehiculo: VehiculoFormData 
                             <div className="grid gap-4 sm:grid-cols-2">
                                 <div className="grid gap-2">
                                     <Label htmlFor="marca">Marca</Label>
-                                    <Input id="marca" name="marca" defaultValue={vehiculo?.marca ?? ''} required />
+                                    <Input
+                                        id="marca"
+                                        name="marca"
+                                        defaultValue={vehiculo?.marca ?? ''}
+                                        required
+                                    />
                                     <InputError message={errors.marca} />
                                 </div>
                                 <div className="grid gap-2">
                                     <Label htmlFor="modelo">Modelo</Label>
-                                    <Input id="modelo" name="modelo" defaultValue={vehiculo?.modelo ?? ''} required />
+                                    <Input
+                                        id="modelo"
+                                        name="modelo"
+                                        defaultValue={vehiculo?.modelo ?? ''}
+                                        required
+                                    />
                                     <InputError message={errors.modelo} />
                                 </div>
                             </div>
@@ -67,32 +86,46 @@ export default function VehiculoForm({ vehiculo }: { vehiculo: VehiculoFormData 
                                 </div>
                                 <div className="grid gap-2">
                                     <Label htmlFor="color">Color</Label>
-                                    <Input id="color" name="color" defaultValue={vehiculo?.color ?? ''} />
+                                    <Input
+                                        id="color"
+                                        name="color"
+                                        defaultValue={vehiculo?.color ?? ''}
+                                    />
                                     <InputError message={errors.color} />
                                 </div>
                             </div>
                             <div className="grid gap-4 sm:grid-cols-2">
                                 <div className="grid gap-2">
-                                    <Label htmlFor="capacidad_pasajeros">Pasajeros</Label>
+                                    <Label htmlFor="capacidad_pasajeros">
+                                        Pasajeros
+                                    </Label>
                                     <Input
                                         id="capacidad_pasajeros"
                                         name="capacidad_pasajeros"
                                         type="number"
                                         min={1}
                                         max={60}
-                                        defaultValue={vehiculo?.capacidad_pasajeros ?? ''}
+                                        defaultValue={
+                                            vehiculo?.capacidad_pasajeros ?? ''
+                                        }
                                         required
                                     />
-                                    <InputError message={errors.capacidad_pasajeros} />
+                                    <InputError
+                                        message={errors.capacidad_pasajeros}
+                                    />
                                 </div>
                                 <div className="grid gap-2">
                                     <Label htmlFor="capacidad_baul">Baúl</Label>
                                     <Input
                                         id="capacidad_baul"
                                         name="capacidad_baul"
-                                        defaultValue={vehiculo?.capacidad_baul ?? ''}
+                                        defaultValue={
+                                            vehiculo?.capacidad_baul ?? ''
+                                        }
                                     />
-                                    <InputError message={errors.capacidad_baul} />
+                                    <InputError
+                                        message={errors.capacidad_baul}
+                                    />
                                 </div>
                             </div>
                             <label className="flex items-center gap-2 text-sm">
@@ -100,12 +133,16 @@ export default function VehiculoForm({ vehiculo }: { vehiculo: VehiculoFormData 
                                     type="checkbox"
                                     name="portaequipaje"
                                     value="1"
-                                    defaultChecked={vehiculo?.portaequipaje ?? false}
+                                    defaultChecked={
+                                        vehiculo?.portaequipaje ?? false
+                                    }
                                 />
                                 Portaequipaje
                             </label>
                             <div className="flex items-center gap-3">
-                                <Button disabled={processing}>{editing ? 'Guardar' : 'Crear'}</Button>
+                                <Button disabled={processing}>
+                                    {editing ? 'Guardar' : 'Crear'}
+                                </Button>
                                 <Button variant="outline" asChild>
                                     <Link href={index()}>Volver</Link>
                                 </Button>
@@ -122,7 +159,11 @@ export default function VehiculoForm({ vehiculo }: { vehiculo: VehiculoFormData 
                                 variant="destructive"
                                 disabled={processing}
                                 onClick={(event) => {
-                                    if (!window.confirm('¿Eliminar este vehículo del catálogo?')) {
+                                    if (
+                                        !window.confirm(
+                                            '¿Eliminar este vehículo del catálogo?',
+                                        )
+                                    ) {
                                         event.preventDefault();
                                     }
                                 }}
@@ -137,10 +178,20 @@ export default function VehiculoForm({ vehiculo }: { vehiculo: VehiculoFormData 
     );
 }
 
-VehiculoForm.layout = ({ vehiculo }: { vehiculo: { id: number; marca: string; modelo: string } | null }) =>
+VehiculoForm.layout = ({
+    vehiculo,
+}: {
+    vehiculo: { id: number; marca: string; modelo: string } | null;
+}) =>
     vehiculo
         ? migas(
               { title: 'Vehículos', href: index() },
-              { title: `${vehiculo.marca} ${vehiculo.modelo}`, href: edit(vehiculo.id) },
+              {
+                  title: `${vehiculo.marca} ${vehiculo.modelo}`,
+                  href: edit(vehiculo.id),
+              },
           )
-        : migas({ title: 'Vehículos', href: index() }, { title: 'Nuevo', href: create() });
+        : migas(
+              { title: 'Vehículos', href: index() },
+              { title: 'Nuevo', href: create() },
+          );

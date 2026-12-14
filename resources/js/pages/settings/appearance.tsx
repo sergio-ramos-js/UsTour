@@ -24,4 +24,7 @@ export default function Appearance() {
     );
 }
 
-Appearance.layout = migas({ title: 'Ajustes', href: editPerfil() }, { title: 'Apariencia', href: editAppearance() });
+Appearance.layout = migas(
+    { title: 'Ajustes', href: editPerfil() },
+    { title: 'Apariencia', href: editAppearance() },
+);

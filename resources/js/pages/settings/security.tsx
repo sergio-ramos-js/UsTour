@@ -133,4 +133,7 @@ export default function Security(props: Props) {
     );
 }
 
-Security.layout = migas({ title: 'Ajustes', href: editPerfil() }, { title: 'Seguridad', href: edit() });
+Security.layout = migas(
+    { title: 'Ajustes', href: editPerfil() },
+    { title: 'Seguridad', href: edit() },
+);

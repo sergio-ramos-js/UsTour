@@ -4,7 +4,14 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from '@/components/ui/table';
 import { migas } from '@/lib/migas';
 import { create, detalle, index } from '@/routes/drivers';
 
@@ -27,7 +34,13 @@ type PaginaChoferes = {
     to: number | null;
 };
 
-export default function DriversIndex({ choferes, busqueda }: { choferes: PaginaChoferes; busqueda: string }) {
+export default function DriversIndex({
+    choferes,
+    busqueda,
+}: {
+    choferes: PaginaChoferes;
+    busqueda: string;
+}) {
     const [texto, setTexto] = useState(busqueda);
 
     useEffect(() => {
@@ -42,7 +55,11 @@ export default function DriversIndex({ choferes, busqueda }: { choferes: PaginaC
         }
 
         const espera = window.setTimeout(() => {
-            router.get(index.url({ query: limpio === '' ? {} : { q: limpio } }), {}, { preserveState: true, preserveScroll: true, replace: true });
+            router.get(
+                index.url({ query: limpio === '' ? {} : { q: limpio } }),
+                {},
+                { preserveState: true, preserveScroll: true, replace: true },
+            );
         }, 300);
 
         return () => window.clearTimeout(espera);
@@ -59,18 +76,25 @@ export default function DriversIndex({ choferes, busqueda }: { choferes: PaginaC
             query.page = page;
         }
 
-        router.get(index.url({ query }), {}, { preserveState: true, preserveScroll: true });
+        router.get(
+            index.url({ query }),
+            {},
+            { preserveState: true, preserveScroll: true },
+        );
     }
 
-    const vacio = busqueda === '' ? 'Todavía no hay choferes.' : 'Ningún chofer coincide con la búsqueda.';
+    const vacio =
+        busqueda === ''
+            ? 'Todavía no hay choferes.'
+            : 'Ningún chofer coincide con la búsqueda.';
     const resumen =
         choferes.total === 0
             ? ''
             : choferes.last_page <= 1
-                ? choferes.total === 1
-                    ? '1 chofer'
-                    : `${choferes.total} choferes`
-                : `Mostrando ${choferes.from}–${choferes.to} de ${choferes.total}`;
+              ? choferes.total === 1
+                  ? '1 chofer'
+                  : `${choferes.total} choferes`
+              : `Mostrando ${choferes.from}–${choferes.to} de ${choferes.total}`;
 
     return (
         <>
@@ -79,11 +103,11 @@ export default function DriversIndex({ choferes, busqueda }: { choferes: PaginaC
                 <div>
                     <div className="flex flex-wrap items-center gap-4">
                         <h1 className="text-xl font-semibold">Choferes</h1>
-
                     </div>
-                    <p className="text-muted-foreground">Cargá, editá o quitá las páginas de los choferes.</p>
+                    <p className="text-muted-foreground">
+                        Cargá, editá o quitá las páginas de los choferes.
+                    </p>
                 </div>
-
 
                 <div className="flex max-w-9/12 flex-col gap-2">
                     <div className="flex justify-between">
@@ -92,7 +116,9 @@ export default function DriversIndex({ choferes, busqueda }: { choferes: PaginaC
                             <Input
                                 id="buscar"
                                 value={texto}
-                                onChange={(event) => setTexto(event.target.value)}
+                                onChange={(event) =>
+                                    setTexto(event.target.value)
+                                }
                                 placeholder="Nombre, slug, teléfono o @"
                             />
                         </div>
@@ -115,7 +141,10 @@ export default function DriversIndex({ choferes, busqueda }: { choferes: PaginaC
                             <TableBody>
                                 {choferes.data.length === 0 ? (
                                     <TableRow>
-                                        <TableCell colSpan={6} className="text-muted-foreground py-8 text-center">
+                                        <TableCell
+                                            colSpan={6}
+                                            className="py-8 text-center text-muted-foreground"
+                                        >
                                             {vacio}
                                         </TableCell>
                                     </TableRow>
@@ -124,31 +153,53 @@ export default function DriversIndex({ choferes, busqueda }: { choferes: PaginaC
                                         <TableRow
                                             key={chofer.id}
                                             className="cursor-pointer"
-                                            onClick={() => router.visit(detalle(chofer.slug))}
+                                            onClick={() =>
+                                                router.visit(
+                                                    detalle(chofer.slug),
+                                                )
+                                            }
                                         >
                                             <TableCell>
                                                 <Link
                                                     href={detalle(chofer.slug)}
                                                     className="font-medium hover:underline"
-                                                    onClick={(event) => event.stopPropagation()}
+                                                    onClick={(event) =>
+                                                        event.stopPropagation()
+                                                    }
                                                 >
                                                     {chofer.nombre}
                                                 </Link>
                                             </TableCell>
-                                            <TableCell className="text-muted-foreground">/{chofer.slug}</TableCell>
-                                            <TableCell>{chofer.vehiculo ?? 'Sin vehículo'}</TableCell>
-                                            <TableCell>{chofer.telefono ?? 'Sin teléfono'}</TableCell>
-                                            <TableCell>{chofer.correo ?? 'Sin correo'}</TableCell>
+                                            <TableCell className="text-muted-foreground">
+                                                /{chofer.slug}
+                                            </TableCell>
+                                            <TableCell>
+                                                {chofer.vehiculo ??
+                                                    'Sin vehículo'}
+                                            </TableCell>
+                                            <TableCell>
+                                                {chofer.telefono ??
+                                                    'Sin teléfono'}
+                                            </TableCell>
+                                            <TableCell>
+                                                {chofer.correo ?? 'Sin correo'}
+                                            </TableCell>
                                             <TableCell>
                                                 <Badge
-                                                    variant={chofer.activo ? 'default' : 'destructive'}
+                                                    variant={
+                                                        chofer.activo
+                                                            ? 'default'
+                                                            : 'destructive'
+                                                    }
                                                     className={
                                                         chofer.activo
                                                             ? 'border-transparent bg-[#15803d] text-white dark:bg-[#15803d]'
                                                             : 'dark:bg-destructive'
                                                     }
                                                 >
-                                                    {chofer.activo ? 'Activo' : 'Inactivo'}
+                                                    {chofer.activo
+                                                        ? 'Activo'
+                                                        : 'Inactivo'}
                                                 </Badge>
                                             </TableCell>
                                         </TableRow>
@@ -160,21 +211,37 @@ export default function DriversIndex({ choferes, busqueda }: { choferes: PaginaC
 
                     {choferes.total > 0 && (
                         <div className="flex flex-wrap items-center justify-between gap-3">
-                            <p className="text-sm text-muted-foreground">{resumen}</p>
+                            <p className="text-sm text-muted-foreground">
+                                {resumen}
+                            </p>
                             {choferes.last_page > 1 && (
                                 <div className="flex items-center gap-2">
-                                    <Button type="button" variant="outline" size="sm" disabled={choferes.current_page <= 1} onClick={() => ir(choferes.current_page - 1)}>
+                                    <Button
+                                        type="button"
+                                        variant="outline"
+                                        size="sm"
+                                        disabled={choferes.current_page <= 1}
+                                        onClick={() =>
+                                            ir(choferes.current_page - 1)
+                                        }
+                                    >
                                         Anterior
                                     </Button>
                                     <span className="text-sm">
-                                        {choferes.current_page} de {choferes.last_page}
+                                        {choferes.current_page} de{' '}
+                                        {choferes.last_page}
                                     </span>
                                     <Button
                                         type="button"
                                         variant="outline"
                                         size="sm"
-                                        disabled={choferes.current_page >= choferes.last_page}
-                                        onClick={() => ir(choferes.current_page + 1)}
+                                        disabled={
+                                            choferes.current_page >=
+                                            choferes.last_page
+                                        }
+                                        onClick={() =>
+                                            ir(choferes.current_page + 1)
+                                        }
                                     >
                                         Siguiente
                                     </Button>

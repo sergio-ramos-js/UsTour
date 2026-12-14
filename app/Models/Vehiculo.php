@@ -6,6 +6,15 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * @property string $marca
+ * @property string $modelo
+ * @property int|null $anio
+ * @property string|null $color
+ * @property bool $portaequipaje
+ * @property int|null $capacidad_pasajeros
+ * @property string|null $capacidad_baul
+ */
 #[Fillable(['marca', 'modelo', 'anio', 'color', 'portaequipaje', 'capacidad_pasajeros', 'capacidad_baul'])]
 class Vehiculo extends Model
 {
@@ -23,6 +32,9 @@ class Vehiculo extends Model
         ];
     }
 
+    /**
+     * @return HasMany<Chofer, $this>
+     */
     public function choferes(): HasMany
     {
         return $this->hasMany(Chofer::class);

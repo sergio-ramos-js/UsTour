@@ -81,7 +81,8 @@ const subscribe = (oyentes: Set<() => void>) => (callback: () => void) => {
     return () => oyentes.delete(callback);
 };
 
-const notify = (oyentes: Set<() => void>): void => oyentes.forEach((listener) => listener());
+const notify = (oyentes: Set<() => void>): void =>
+    oyentes.forEach((listener) => listener());
 
 const mediaQuery = (): MediaQueryList | null => {
     if (typeof window === 'undefined') {
@@ -106,7 +107,9 @@ export function initializeTheme(): void {
 
     router.on('navigate', (event) => {
         const publica = event.detail.page.component.startsWith('public/');
-        document.documentElement.dataset.appearanceScope = publica ? 'public' : 'admin';
+        document.documentElement.dataset.appearanceScope = publica
+            ? 'public'
+            : 'admin';
         aplicarActivo();
     });
 }
@@ -116,9 +119,15 @@ function useStoredAppearance(
     oyentes: Set<() => void>,
     guardar: (mode: Appearance) => void,
 ): UseAppearanceReturn {
-    const appearance: Appearance = useSyncExternalStore(subscribe(oyentes), actual, () => 'system');
+    const appearance: Appearance = useSyncExternalStore(
+        subscribe(oyentes),
+        actual,
+        () => 'system',
+    );
 
-    const resolvedAppearance: ResolvedAppearance = isDarkMode(appearance) ? 'dark' : 'light';
+    const resolvedAppearance: ResolvedAppearance = isDarkMode(appearance)
+        ? 'dark'
+        : 'light';
 
     const updateAppearance = (mode: Appearance): void => {
         guardar(mode);

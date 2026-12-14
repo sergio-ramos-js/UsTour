@@ -75,9 +75,15 @@ function vehiculo(dato: Vehiculo | null): string {
 export default function DetalleChofer({ chofer }: { chofer: ChoferDetalle }) {
     const descripciones = [
         chofer.descripcion?.trim() || 'Sin descripción',
-        chofer.descripcion_en?.trim() ? `Inglés: ${chofer.descripcion_en.trim()}` : null,
-        chofer.descripcion_pt?.trim() ? `Portugués: ${chofer.descripcion_pt.trim()}` : null,
-        chofer.descripcion_zh?.trim() ? `Chino: ${chofer.descripcion_zh.trim()}` : null,
+        chofer.descripcion_en?.trim()
+            ? `Inglés: ${chofer.descripcion_en.trim()}`
+            : null,
+        chofer.descripcion_pt?.trim()
+            ? `Portugués: ${chofer.descripcion_pt.trim()}`
+            : null,
+        chofer.descripcion_zh?.trim()
+            ? `Chino: ${chofer.descripcion_zh.trim()}`
+            : null,
     ]
         .filter(Boolean)
         .join('\n');
@@ -86,13 +92,18 @@ export default function DetalleChofer({ chofer }: { chofer: ChoferDetalle }) {
         chofer.horarios.length === 0
             ? 'Sin horarios'
             : chofer.horarios
-                  .map((horario) => `${horario.dia} ${horario.empieza}${horario.termina ? ` a ${horario.termina}` : ''}`)
+                  .map(
+                      (horario) =>
+                          `${horario.dia} ${horario.empieza}${horario.termina ? ` a ${horario.termina}` : ''}`,
+                  )
                   .join('\n');
 
     const lugares =
         chofer.lugares.length === 0
             ? 'Sin lugares'
-            : chofer.lugares.map((lugar) => `${lugar.nombre} (${lugar.ciudad})`).join(', ');
+            : chofer.lugares
+                  .map((lugar) => `${lugar.nombre} (${lugar.ciudad})`)
+                  .join(', ');
 
     return (
         <>
@@ -101,13 +112,19 @@ export default function DetalleChofer({ chofer }: { chofer: ChoferDetalle }) {
                 <div className="flex max-w-2xl flex-wrap items-center justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-3">
                         <img
-                            src={chofer.foto_url ?? '/images/chofer-sin-foto.jpg'}
+                            src={
+                                chofer.foto_url ?? '/images/chofer-sin-foto.jpg'
+                            }
                             alt=""
                             className="size-12 shrink-0 rounded-full object-cover"
                         />
                         <div className="min-w-0">
-                            <h1 className="truncate font-semibold">{chofer.nombre}</h1>
-                            <p className="truncate text-sm text-muted-foreground">/{chofer.slug}</p>
+                            <h1 className="truncate font-semibold">
+                                {chofer.nombre}
+                            </h1>
+                            <p className="truncate text-sm text-muted-foreground">
+                                /{chofer.slug}
+                            </p>
                         </div>
                         <Badge
                             variant={chofer.activo ? 'default' : 'destructive'}
@@ -122,12 +139,20 @@ export default function DetalleChofer({ chofer }: { chofer: ChoferDetalle }) {
                     </div>
                     <div className="flex shrink-0 items-center gap-2">
                         <Button asChild size="sm" variant="outline">
-                            <a href={`/${chofer.slug}`} target="_blank" rel="noreferrer">
+                            <a
+                                href={`/${chofer.slug}`}
+                                target="_blank"
+                                rel="noreferrer"
+                            >
                                 Ver página
                             </a>
                         </Button>
                         <Button asChild size="sm" variant="outline">
-                            <a href={tarjeta.url(chofer.slug)} target="_blank" rel="noreferrer">
+                            <a
+                                href={tarjeta.url(chofer.slug)}
+                                target="_blank"
+                                rel="noreferrer"
+                            >
                                 Tarjeta
                             </a>
                         </Button>
@@ -138,12 +163,34 @@ export default function DetalleChofer({ chofer }: { chofer: ChoferDetalle }) {
                 </div>
 
                 <dl className="max-w-2xl divide-y rounded-xl border text-sm">
-                    <Fila etiqueta="Fondo" valor={chofer.fondo === 'femenino' ? 'Femenino' : 'Masculino'} />
-                    <Fila etiqueta="Teléfono" valor={texto(chofer.telefono, 'Sin teléfono')} />
-                    <Fila etiqueta="Otro teléfono" valor={texto(chofer.telefono_secundario, 'Sin teléfono')} />
-                    <Fila etiqueta="Correo" valor={texto(chofer.correo, 'Sin correo')} />
+                    <Fila
+                        etiqueta="Fondo"
+                        valor={
+                            chofer.fondo === 'femenino'
+                                ? 'Femenino'
+                                : 'Masculino'
+                        }
+                    />
+                    <Fila
+                        etiqueta="Teléfono"
+                        valor={texto(chofer.telefono, 'Sin teléfono')}
+                    />
+                    <Fila
+                        etiqueta="Otro teléfono"
+                        valor={texto(
+                            chofer.telefono_secundario,
+                            'Sin teléfono',
+                        )}
+                    />
+                    <Fila
+                        etiqueta="Correo"
+                        valor={texto(chofer.correo, 'Sin correo')}
+                    />
                     <Fila etiqueta="Descripción" valor={descripciones} />
-                    <Fila etiqueta="Vehículo" valor={vehiculo(chofer.vehiculo)} />
+                    <Fila
+                        etiqueta="Vehículo"
+                        valor={vehiculo(chofer.vehiculo)}
+                    />
                     <Fila etiqueta="Horarios" valor={horarios} />
                     <Fila etiqueta="Lugares" valor={lugares} />
                 </dl>
@@ -152,5 +199,12 @@ export default function DetalleChofer({ chofer }: { chofer: ChoferDetalle }) {
     );
 }
 
-DetalleChofer.layout = ({ chofer }: { chofer: { nombre: string; slug: string } }) =>
-    migas({ title: 'Choferes', href: index() }, { title: chofer.nombre, href: detalle(chofer.slug) });
+DetalleChofer.layout = ({
+    chofer,
+}: {
+    chofer: { nombre: string; slug: string };
+}) =>
+    migas(
+        { title: 'Choferes', href: index() },
+        { title: chofer.nombre, href: detalle(chofer.slug) },
+    );

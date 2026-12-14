@@ -22,7 +22,10 @@ export default function Portada() {
                     </div>
                     <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/40 to-transparent">
                         <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
-                            <h1 translate="no" className="notranslate text-4xl font-semibold tracking-tight sm:text-6xl">
+                            <h1
+                                translate="no"
+                                className="notranslate text-4xl font-semibold tracking-tight sm:text-6xl"
+                            >
                                 UsTour
                             </h1>
                         </div>
@@ -34,7 +37,9 @@ export default function Portada() {
                         <p>{textos.inicio_2}</p>
                     </div>
                     <section className="max-w-2xl rounded-2xl border border-neutral-200 bg-white p-6 dark:border-neutral-800 dark:bg-neutral-900">
-                        <h2 className="text-lg font-semibold">{textos.inicio_chofer}</h2>
+                        <h2 className="text-lg font-semibold">
+                            {textos.inicio_chofer}
+                        </h2>
                         <p className="mt-2 leading-relaxed text-neutral-600 dark:text-neutral-300">
                             {textos.inicio_publicar}{' '}
                             <a

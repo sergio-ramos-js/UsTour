@@ -10,6 +10,7 @@ use App\Models\Vehiculo;
 use App\Tarjetas\TarjetaDeChofer;
 use App\Tarjetas\TarjetaPdf;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -267,22 +268,30 @@ class ChoferController extends Controller
      */
     private function catalogo(?Chofer $chofer = null): array
     {
-        $elegidos = $chofer
-            ? $chofer->lugares->mapWithKeys(fn (Lugar $lugar) => [$lugar->id => (int) $lugar->pivot->orden])
-            : collect();
+        $elegidos = [];
 
-        return Lugar::query()
-            ->orderBy('ciudad')
-            ->orderBy('nombre')
-            ->get()
-            ->map(fn (Lugar $lugar) => [
+        if ($chofer !== null) {
+            foreach ($chofer->lugares as $lugar) {
+                $pivot = $lugar->getRelation('pivot');
+                $elegidos[$lugar->id] = $pivot instanceof Pivot
+                    ? (int) $pivot->getAttribute('orden')
+                    : 0;
+            }
+        }
+
+        $filas = [];
+
+        foreach (Lugar::query()->orderBy('ciudad')->orderBy('nombre')->get() as $lugar) {
+            $filas[] = [
                 'id' => $lugar->id,
                 'nombre' => $lugar->nombre,
-                'ciudad' => $lugar->ciudad,
-                'elegido' => $elegidos->has($lugar->id),
-                'orden' => $elegidos->get($lugar->id, 0),
-            ])
-            ->all();
+                'ciudad' => $lugar->ciudad ?? '',
+                'elegido' => array_key_exists($lugar->id, $elegidos),
+                'orden' => $elegidos[$lugar->id] ?? 0,
+            ];
+        }
+
+        return $filas;
     }
 
     private function syncLugares(Chofer $chofer, ChoferRequest $request): void
@@ -301,19 +310,19 @@ class ChoferController extends Controller
      */
     private function vehiculos(): array
     {
-        return Vehiculo::query()
-            ->orderBy('marca')
-            ->orderBy('modelo')
-            ->orderBy('anio')
-            ->get()
-            ->map(fn (Vehiculo $vehiculo) => [
+        $filas = [];
+
+        foreach (Vehiculo::query()->orderBy('marca')->orderBy('modelo')->orderBy('anio')->get() as $vehiculo) {
+            $filas[] = [
                 'id' => $vehiculo->id,
                 'marca' => $vehiculo->marca,
                 'modelo' => $vehiculo->modelo,
                 'anio' => $vehiculo->anio,
                 'color' => $vehiculo->color,
-            ])
-            ->all();
+            ];
+        }
+
+        return $filas;
     }
 
     private function hora(?string $valor): ?string
