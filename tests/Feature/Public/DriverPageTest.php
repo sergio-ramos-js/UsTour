@@ -128,6 +128,42 @@ test('la ficha usa la descripcion del idioma y si falta vuelve al espanol', func
             ->where('chofer.lugares.0.descripcion', 'Caminata hasta la laguna.'));
 });
 
+test('un chofer vencido no trae ficha y uno al dia si', function () {
+    $hoy = now('America/Argentina/Ushuaia')->toDateString();
+    $ayer = now('America/Argentina/Ushuaia')->subDay()->toDateString();
+
+    Chofer::query()->create([
+        'nombre' => 'Marcos Benítez',
+        'slug' => 'marcos-benitez',
+        'activo' => true,
+        'pago_hasta' => $ayer,
+    ]);
+    Chofer::query()->create([
+        'nombre' => 'Ana Ruiz',
+        'slug' => 'ana-ruiz',
+        'activo' => true,
+        'pago_hasta' => $hoy,
+    ]);
+    Chofer::query()->create([
+        'nombre' => 'Luis Paz',
+        'slug' => 'luis-paz',
+        'activo' => false,
+        'pago_hasta' => $hoy,
+    ]);
+
+    $this->get(route('drivers.show', ['slug' => 'marcos-benitez']))
+        ->assertOk()
+        ->assertInertia(fn ($page) => $page->where('chofer', null));
+
+    $this->get(route('drivers.show', ['slug' => 'ana-ruiz']))
+        ->assertOk()
+        ->assertInertia(fn ($page) => $page->where('chofer.nombre', 'Ana Ruiz'));
+
+    $this->get(route('drivers.show', ['slug' => 'luis-paz']))
+        ->assertOk()
+        ->assertInertia(fn ($page) => $page->where('chofer', null));
+});
+
 test('un slug inexistente o un chofer inactivo no traen ficha', function () {
     Chofer::query()->create([
         'nombre' => 'Marcos Benítez',

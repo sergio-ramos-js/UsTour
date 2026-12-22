@@ -46,6 +46,7 @@ type ChoferFormData = {
     telefono_secundario: string | null;
     correo: string | null;
     activo: boolean;
+    pago_hasta: string | null;
     fondo: 'masculino' | 'femenino';
     vehiculo_id: number | null;
     foto_url: string | null;
@@ -882,6 +883,28 @@ export default function ChoferForm({
                                         Activo. Si lo desmarcás, el turista ve
                                         el aviso de página no disponible.
                                     </label>
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="pago_hasta">
+                                            Pagó hasta
+                                        </Label>
+                                        <Input
+                                            id="pago_hasta"
+                                            name="pago_hasta"
+                                            type="date"
+                                            defaultValue={
+                                                chofer?.pago_hasta ?? ''
+                                            }
+                                            className="w-44 bg-background"
+                                        />
+                                        <p className="text-sm text-muted-foreground">
+                                            Si ese día ya pasó, la página deja
+                                            de verse aunque siga activo. Vacío
+                                            no vence.
+                                        </p>
+                                        <InputError
+                                            message={errors.pago_hasta}
+                                        />
+                                    </div>
                                     <div className="flex items-center gap-3">
                                         <Button disabled={processing}>
                                             {editing ? 'Guardar' : 'Crear'}

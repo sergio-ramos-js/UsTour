@@ -35,12 +35,20 @@ type ChoferDetalle = {
     telefono_secundario: string | null;
     correo: string | null;
     activo: boolean;
+    pago_hasta: string | null;
+    publicado: boolean;
     fondo: 'masculino' | 'femenino';
     foto_url: string | null;
     vehiculo: Vehiculo | null;
     horarios: Horario[];
     lugares: Lugar[];
 };
+
+function fechaCorta(iso: string): string {
+    const [anio, mes, dia] = iso.split('-');
+
+    return `${dia}/${mes}/${anio}`;
+}
 
 function texto(valor: string | null, vacio: string): string {
     const limpio = valor?.trim();
@@ -126,16 +134,31 @@ export default function DetalleChofer({ chofer }: { chofer: ChoferDetalle }) {
                                 /{chofer.slug}
                             </p>
                         </div>
-                        <Badge
-                            variant={chofer.activo ? 'default' : 'destructive'}
-                            className={
-                                chofer.activo
-                                    ? 'border-transparent bg-[#15803d] text-white dark:bg-[#15803d]'
-                                    : 'dark:bg-destructive'
-                            }
-                        >
-                            {chofer.activo ? 'Activo' : 'Inactivo'}
-                        </Badge>
+                        <div className="flex flex-col items-start gap-1">
+                            <Badge
+                                variant={
+                                    chofer.publicado ? 'default' : 'destructive'
+                                }
+                                className={
+                                    chofer.publicado
+                                        ? 'border-transparent bg-[#15803d] text-white dark:bg-[#15803d]'
+                                        : chofer.activo
+                                          ? 'border-transparent bg-amber-700 text-white dark:bg-amber-700'
+                                          : 'dark:bg-destructive'
+                                }
+                            >
+                                {!chofer.activo
+                                    ? 'Inactivo'
+                                    : chofer.publicado
+                                      ? 'Activo'
+                                      : 'Vencido'}
+                            </Badge>
+                            {chofer.pago_hasta && (
+                                <p className="text-xs text-muted-foreground">
+                                    Pagó hasta {fechaCorta(chofer.pago_hasta)}
+                                </p>
+                            )}
+                        </div>
                     </div>
                     <div className="flex shrink-0 items-center gap-2">
                         <Button asChild size="sm" variant="outline">

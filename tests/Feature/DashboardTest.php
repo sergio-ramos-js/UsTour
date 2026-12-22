@@ -49,10 +49,17 @@ test('el dashboard cuenta lo cargado', function () {
         'capacidad_pasajeros' => 8,
     ]);
 
+    Chofer::query()->create([
+        'nombre' => 'Luis Paz',
+        'slug' => 'luis-paz',
+        'activo' => true,
+        'pago_hasta' => now('America/Argentina/Ushuaia')->subDay()->toDateString(),
+    ]);
+
     $this->get(route('dashboard'))
         ->assertOk()
         ->assertInertia(fn ($page) => $page
-            ->where('conteos.choferes', 2)
+            ->where('conteos.choferes', 3)
             ->where('conteos.activos', 1)
             ->where('conteos.lugares', 1)
             ->where('conteos.vehiculos', 1));

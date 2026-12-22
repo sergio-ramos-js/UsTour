@@ -38,7 +38,7 @@ class ChoferController extends Controller
                 });
             })
             ->orderBy('nombre')
-            ->paginate(10, ['id', 'nombre', 'slug', 'telefono', 'correo', 'activo', 'vehiculo_id'])
+            ->paginate(10, ['id', 'nombre', 'slug', 'telefono', 'correo', 'activo', 'pago_hasta', 'vehiculo_id'])
             ->withQueryString()
             ->through(fn (Chofer $chofer) => [
                 'id' => $chofer->id,
@@ -47,6 +47,8 @@ class ChoferController extends Controller
                 'telefono' => $chofer->telefono,
                 'correo' => $chofer->correo,
                 'activo' => $chofer->activo,
+                'pago_hasta' => $chofer->pago_hasta?->toDateString(),
+                'publicado' => $chofer->publicado(),
                 'vehiculo' => $this->textoVehiculo($chofer->vehiculo),
             ]);
 
@@ -112,6 +114,8 @@ class ChoferController extends Controller
                 'telefono_secundario' => $chofer->telefono_secundario,
                 'correo' => $chofer->correo,
                 'activo' => $chofer->activo,
+                'pago_hasta' => $chofer->pago_hasta?->toDateString(),
+                'publicado' => $chofer->publicado(),
                 'fondo' => $chofer->fondo,
                 'foto_url' => $chofer->foto ? Storage::disk('public')->url($chofer->foto) : null,
                 'vehiculo' => $chofer->vehiculo === null ? null : [
@@ -151,6 +155,7 @@ class ChoferController extends Controller
                 'telefono_secundario' => $chofer->telefono_secundario,
                 'correo' => $chofer->correo,
                 'activo' => $chofer->activo,
+                'pago_hasta' => $chofer->pago_hasta?->toDateString(),
                 'fondo' => $chofer->fondo,
                 'vehiculo_id' => $chofer->vehiculo_id,
                 'foto_url' => $chofer->foto ? Storage::disk('public')->url($chofer->foto) : null,

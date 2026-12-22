@@ -19,7 +19,7 @@ class DriverPageController extends Controller
         $chofer = Chofer::query()
             ->with(['horarios', 'lugares.fotos', 'vehiculo'])
             ->where('slug', $slug)
-            ->where('activo', true)
+            ->publicado()
             ->first();
 
         return Inertia::render('public/drivers/show', [

@@ -38,6 +38,8 @@ test('el detalle del chofer muestra sus datos y no es el formulario', function (
             ->where('chofer.telefono', '2901555000')
             ->where('chofer.fondo', 'femenino')
             ->where('chofer.activo', true)
+            ->where('chofer.pago_hasta', null)
+            ->where('chofer.publicado', true)
             ->where('chofer.horarios', [])
             ->where('chofer.lugares', [])
             ->where('chofer.vehiculo', null));
@@ -86,6 +88,8 @@ test('la lista muestra nombre, slug, vehiculo, telefono y estado', function () {
             ->where('choferes.data.0.telefono', '2901555000')
             ->where('choferes.data.0.correo', 'marcos@example.com')
             ->where('choferes.data.0.activo', true)
+            ->where('choferes.data.0.pago_hasta', null)
+            ->where('choferes.data.0.publicado', true)
             ->where('choferes.data.0.vehiculo', 'Toyota Hiace 2019 Blanco'));
 });
 
@@ -202,6 +206,19 @@ test('an admin can deactivate and delete a driver', function () {
         ]);
 
     expect($chofer->refresh()->activo)->toBeFalse();
+
+    $manana = now('America/Argentina/Ushuaia')->addDay()->toDateString();
+
+    $this->put(route('drivers.update', $chofer), [
+        'nombre' => 'Marcos Benítez',
+        'slug' => 'marcos-benitez',
+        'activo' => '1',
+        'pago_hasta' => $manana,
+    ])->assertRedirect(route('drivers.index'));
+
+    expect($chofer->refresh()->activo)->toBeTrue()
+        ->and($chofer->pago_hasta?->toDateString())->toBe($manana)
+        ->and($chofer->publicado())->toBeTrue();
 
     $this->delete(route('drivers.destroy', $chofer))
         ->assertRedirect(route('drivers.index'));

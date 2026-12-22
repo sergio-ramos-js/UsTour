@@ -40,6 +40,7 @@ class ChoferRequest extends FormRequest
         $data = [
             'slug' => $slug === '' ? null : Str::slug($slug),
             'activo' => $this->boolean('activo'),
+            'pago_hasta' => $this->textoOpcional('pago_hasta'),
             'fondo' => in_array($this->input('fondo'), ['masculino', 'femenino'], true)
                 ? $this->input('fondo')
                 : 'masculino',
@@ -160,6 +161,7 @@ class ChoferRequest extends FormRequest
             'telefono_secundario' => ['nullable', 'string', 'max:30'],
             'correo' => ['nullable', 'email', 'max:255'],
             'activo' => ['boolean'],
+            'pago_hasta' => ['nullable', 'date'],
             'fondo' => ['required', 'in:masculino,femenino'],
             'foto' => ['nullable', 'image', 'max:4096'],
             'lugares' => ['nullable', 'array'],

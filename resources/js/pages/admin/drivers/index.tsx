@@ -22,8 +22,24 @@ type ChoferRow = {
     telefono: string | null;
     correo: string | null;
     activo: boolean;
+    pago_hasta: string | null;
+    publicado: boolean;
     vehiculo: string | null;
 };
+
+function fechaCorta(iso: string): string {
+    const [anio, mes, dia] = iso.split('-');
+
+    return `${dia}/${mes}/${anio}`;
+}
+
+function estado(chofer: ChoferRow): string {
+    if (!chofer.activo) {
+        return 'Inactivo';
+    }
+
+    return chofer.publicado ? 'Activo' : 'Vencido';
+}
 
 type PaginaChoferes = {
     data: ChoferRow[];
@@ -185,22 +201,32 @@ export default function DriversIndex({
                                                 {chofer.correo ?? 'Sin correo'}
                                             </TableCell>
                                             <TableCell>
-                                                <Badge
-                                                    variant={
-                                                        chofer.activo
-                                                            ? 'default'
-                                                            : 'destructive'
-                                                    }
-                                                    className={
-                                                        chofer.activo
-                                                            ? 'border-transparent bg-[#15803d] text-white dark:bg-[#15803d]'
-                                                            : 'dark:bg-destructive'
-                                                    }
-                                                >
-                                                    {chofer.activo
-                                                        ? 'Activo'
-                                                        : 'Inactivo'}
-                                                </Badge>
+                                                <div className="flex flex-col items-start gap-1">
+                                                    <Badge
+                                                        variant={
+                                                            chofer.publicado
+                                                                ? 'default'
+                                                                : 'destructive'
+                                                        }
+                                                        className={
+                                                            chofer.publicado
+                                                                ? 'border-transparent bg-[#15803d] text-white dark:bg-[#15803d]'
+                                                                : chofer.activo
+                                                                  ? 'border-transparent bg-amber-700 text-white dark:bg-amber-700'
+                                                                  : 'dark:bg-destructive'
+                                                        }
+                                                    >
+                                                        {estado(chofer)}
+                                                    </Badge>
+                                                    {chofer.pago_hasta && (
+                                                        <span className="text-xs text-muted-foreground">
+                                                            Hasta{' '}
+                                                            {fechaCorta(
+                                                                chofer.pago_hasta,
+                                                            )}
+                                                        </span>
+                                                    )}
+                                                </div>
                                             </TableCell>
                                         </TableRow>
                                     ))

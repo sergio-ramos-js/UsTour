@@ -3,10 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 
 /**
  * @property string $nombre
@@ -20,6 +22,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string|null $telefono_secundario
  * @property string|null $correo
  * @property bool $activo
+ * @property Carbon|null $pago_hasta
  * @property string|null $fondo
  * @property int|null $vehiculo_id
  */
@@ -34,6 +37,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'telefono_secundario',
     'correo',
     'activo',
+    'pago_hasta',
     'fondo',
     'vehiculo_id'])]
 class Chofer extends Model
@@ -52,7 +56,41 @@ class Chofer extends Model
     {
         return [
             'activo' => 'boolean',
+            'pago_hasta' => 'date',
         ];
+    }
+
+    /**
+     * La ficha se publica si está activo y el pago no venció.
+     * Sin fecha, decide solo el checkbox.
+     *
+     * @param  Builder<static>  $query
+     */
+    public function scopePublicado(Builder $query): void
+    {
+        $hoy = self::hoy();
+
+        $query->where('activo', true)->where(function (Builder $query) use ($hoy) {
+            $query->whereNull('pago_hasta')->orWhere('pago_hasta', '>=', $hoy);
+        });
+    }
+
+    public function publicado(): bool
+    {
+        if (! $this->activo) {
+            return false;
+        }
+
+        if ($this->pago_hasta === null) {
+            return true;
+        }
+
+        return $this->pago_hasta->toDateString() >= self::hoy();
+    }
+
+    private static function hoy(): string
+    {
+        return now('America/Argentina/Ushuaia')->toDateString();
     }
 
     /**
