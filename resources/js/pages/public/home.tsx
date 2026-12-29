@@ -12,7 +12,7 @@ export default function Portada() {
                     <img
                         src="/images/ushuaia-header.jpg"
                         alt=""
-                        className="h-full w-full origin-top scale-[1.65] object-cover object-[center_22%] sm:scale-100"
+                        className="h-full w-full object-cover object-[center_22%]"
                     />
                     <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/50 to-transparent" />
                     <div className="absolute inset-x-0 top-0 z-10">
@@ -36,7 +36,7 @@ export default function Portada() {
                         <p>{textos.inicio_1}</p>
                         <p>{textos.inicio_2}</p>
                     </div>
-                    <section className="max-w-2xl rounded-2xl border border-neutral-200 bg-white p-6 dark:border-neutral-800 dark:bg-neutral-900">
+                    <section className="max-w-2xl rounded-2xl border border-neutral-300 bg-white p-6 shadow-xl dark:border-neutral-800 dark:bg-neutral-900 dark:shadow-none">
                         <h2 className="text-lg font-semibold">
                             {textos.inicio_chofer}
                         </h2>

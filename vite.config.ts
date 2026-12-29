@@ -1,3 +1,4 @@
+import { networkInterfaces } from 'node:os';
 import inertia from '@inertiajs/vite';
 import { wayfinder } from '@laravel/vite-plugin-wayfinder';
 import babel from '@rolldown/plugin-babel';
@@ -6,6 +7,33 @@ import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import laravel from 'laravel-vite-plugin';
 import { bunny } from 'laravel-vite-plugin/fonts';
 import { defineConfig, lazyPlugins } from 'vite-plus';
+
+// El iPhone no puede abrir ::1. El archivo public/hot tiene que nombrar la IP del Wi-Fi.
+function ipDelWifi(): string {
+    const redes = Object.entries(networkInterfaces()).flatMap(([nombre, lista]) =>
+        (lista ?? [])
+            .filter((red) => {
+                const familia = String(red.family);
+
+                return (
+                    (familia === 'IPv4' || familia === '4') &&
+                    !red.internal &&
+                    !red.address.startsWith('169.254.')
+                );
+            })
+            .map((red) => ({ nombre, ip: red.address })),
+    );
+    const wifi = redes.find((red) => /wi-?fi|wlan|wireless/i.test(red.nombre));
+
+    return (
+        wifi?.ip ??
+        redes.find((red) => red.ip.startsWith('192.168.'))?.ip ??
+        redes[0]?.ip ??
+        'localhost'
+    );
+}
+
+const ipDelCelular = ipDelWifi();
 
 export default defineConfig({
     plugins: lazyPlugins(() => [
@@ -29,6 +57,16 @@ export default defineConfig({
         }),
     ]),
     server: {
+        host: '0.0.0.0',
+        hmr: { host: ipDelCelular },
+        cors: {
+            origin: [
+                /^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/,
+                new RegExp(
+                    `^https?:\\/\\/${ipDelCelular.replaceAll('.', '\\.')}(?::\\d+)?$`,
+                ),
+            ],
+        },
         watch: {
             ignored: [
                 '**/.agents/**',

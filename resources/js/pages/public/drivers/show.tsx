@@ -75,7 +75,7 @@ type HorarioPublico = {
 
 function PlaceCard({ place }: { place: LugarPublico }) {
     return (
-        <article className="overflow-hidden rounded-2xl border border-neutral-200 bg-white transition-colors duration-200 hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-neutral-500">
+        <article className="overflow-hidden rounded-2xl border border-neutral-300 bg-white shadow-xl transition-colors duration-200 hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:shadow-none dark:hover:border-neutral-500">
             <FotosDelLugar nombre={place.nombre} fotos={place.fotos} />
             <div className="space-y-1 p-4">
                 <h3 className="font-semibold">{place.nombre}</h3>
@@ -695,7 +695,7 @@ function PaginaChofer({ chofer }: { chofer: ChoferPublico }) {
                         onPointerUp={alSoltarEncabezado}
                         onPointerCancel={alCancelarEncabezado}
                         aria-label={textos.alt_encabezado}
-                        className={`flex h-[80vh] [scrollbar-width:none] overflow-x-auto select-none [-ms-overflow-style:none] sm:h-[95vh] [&::-webkit-scrollbar]:hidden ${
+                        className={`flex h-[24rem] [scrollbar-width:none] overflow-x-auto select-none [-ms-overflow-style:none] sm:h-[95vh] [&::-webkit-scrollbar]:hidden ${
                             arrastrandoEncabezado
                                 ? 'cursor-grabbing snap-none'
                                 : 'snap-x snap-mandatory'
@@ -744,7 +744,7 @@ function PaginaChofer({ chofer }: { chofer: ChoferPublico }) {
                             programarEncabezado();
                         }}
                         aria-label={textos.foto_anterior}
-                        className="absolute top-1/2 left-3 z-20 flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70"
+                        className="absolute top-[30%] left-3 z-20 flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70 sm:top-1/2"
                     >
                         <ChevronLeft className="size-5" aria-hidden="true" />
                     </button>
@@ -755,11 +755,11 @@ function PaginaChofer({ chofer }: { chofer: ChoferPublico }) {
                             programarEncabezado();
                         }}
                         aria-label={textos.foto_siguiente}
-                        className="absolute top-1/2 right-3 z-20 flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70"
+                        className="absolute top-[30%] right-3 z-20 flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70 sm:top-1/2"
                     >
                         <ChevronRight className="size-5" aria-hidden="true" />
                     </button>
-                    <div className="absolute top-1/2 left-1/2 z-20 flex -translate-x-1/2 -translate-y-1/2 gap-2">
+                    <div className="absolute top-[30%] left-1/2 z-20 flex -translate-x-1/2 -translate-y-1/2 gap-2 sm:top-1/2">
                         {fotosEncabezado.map((src, indice) => (
                             <button
                                 key={src}
@@ -789,7 +789,7 @@ function PaginaChofer({ chofer }: { chofer: ChoferPublico }) {
                 </header>
 
                 <div className="mx-auto grid max-w-5xl gap-4 px-6 py-8 sm:grid-cols-2">
-                    <section className="overflow-hidden rounded-2xl border border-neutral-200 bg-white transition-colors duration-200 hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-neutral-500">
+                    <section className="overflow-hidden rounded-2xl border border-neutral-300 bg-white shadow-xl transition-colors duration-200 hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:shadow-none dark:hover:border-neutral-500">
                         <div
                             className="relative h-48 bg-cover bg-center"
                             style={{
@@ -844,7 +844,7 @@ function PaginaChofer({ chofer }: { chofer: ChoferPublico }) {
                         </div>
                     </section>
 
-                    <section className="overflow-hidden rounded-2xl border border-neutral-200 bg-white transition-colors duration-200 hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-neutral-500">
+                    <section className="overflow-hidden rounded-2xl border border-neutral-300 bg-white shadow-xl transition-colors duration-200 hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:shadow-none dark:hover:border-neutral-500">
                         <div
                             className="relative h-48 bg-cover bg-center"
                             style={{
@@ -907,7 +907,7 @@ function PaginaChofer({ chofer }: { chofer: ChoferPublico }) {
                         </dl>
                     </section>
 
-                    <section className="overflow-hidden rounded-2xl border border-neutral-200 bg-white transition-colors duration-200 hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-neutral-500">
+                    <section className="overflow-hidden rounded-2xl border border-neutral-300 bg-white shadow-xl transition-colors duration-200 hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:shadow-none dark:hover:border-neutral-500">
                         <div
                             className="relative h-48 bg-cover bg-center"
                             style={{
@@ -972,7 +972,7 @@ function PaginaChofer({ chofer }: { chofer: ChoferPublico }) {
                         </div>
                     </section>
 
-                    <section className="overflow-hidden rounded-2xl border border-neutral-200 bg-white transition-colors duration-200 hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-neutral-500">
+                    <section className="overflow-hidden rounded-2xl border border-neutral-300 bg-white shadow-xl transition-colors duration-200 hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:shadow-none dark:hover:border-neutral-500">
                         <div
                             className="relative h-52 bg-cover bg-center"
                             style={{
