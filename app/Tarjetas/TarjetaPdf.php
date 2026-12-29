@@ -154,16 +154,16 @@ class TarjetaPdf
         $textoAncho = $qrX - $margen - 6;
 
         $pdf->WriteFixedPosHTML(
-            '<table style="width:100%;height:'.($bandaAlto - 8).'mm;border-collapse:collapse;"><tr><td style="vertical-align:middle;text-align:left;font-family:dejavusans;">'
-            .'<div style="font-size:12pt;font-weight:bold;letter-spacing:2.2pt;color:#d6d3d1;">USTOUR</div>'
-            .'<div style="margin-top:3mm;font-size:11pt;line-height:1.32;letter-spacing:0;text-align:left;color:#e7e5e4;">'.$this->texto($datos['descripcion']).'</div>'
-            .'<div style="margin-top:2.4mm;font-size:11pt;line-height:1.32;letter-spacing:0;text-align:left;color:#e7e5e4;">'.$this->texto($datos['descripcionEn']).'</div>'
-            .'<div style="margin-top:3.2mm;font-size:13pt;letter-spacing:0;text-align:left;color:#fafaf9;">'.$this->texto($datos['urlVisible']).'</div>'
-            .'</td></tr></table>',
+            '<table style="width:100%;border-collapse:separate;border-spacing:0;font-family:dejavusans;">'
+            .'<tr><td style="font-size:12pt;font-weight:bold;letter-spacing:2.2pt;line-height:16pt;color:#d6d3d1;padding:0 0 3.2mm 0;">USTOUR</td></tr>'
+            .'<tr><td style="font-size:11pt;letter-spacing:0;line-height:15pt;color:#e7e5e4;padding:0 0 2.8mm 0;">'.$this->texto($datos['descripcion']).'</td></tr>'
+            .'<tr><td style="font-size:11pt;letter-spacing:0;line-height:15pt;color:#e7e5e4;padding:0 0 3.4mm 0;">'.$this->texto($datos['descripcionEn']).'</td></tr>'
+            .'<tr><td style="font-size:13pt;letter-spacing:0;line-height:16pt;color:#fafaf9;padding:0;">'.$this->texto($datos['urlVisible']).'</td></tr>'
+            .'</table>',
             $margen,
-            $fotoAlto + 4,
+            $fotoAlto + 8,
             $textoAncho,
-            $bandaAlto - 8,
+            $bandaAlto - 12,
             'hidden',
         );
 
